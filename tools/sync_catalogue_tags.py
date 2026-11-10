@@ -13,7 +13,7 @@ SHAPES = (
     "block", "slab", "stairs", "wall", "post", "slice_horizontal", "slice_vertical",
     "layer_vertical", "layer", "cylinder_small", "cylinder_large", "cornice_small", "cornice_large",
 )
-FINISHES = ("aged", "ashlar", "hewn", "rusticated", "rock")
+FINISHES = ("aged", "ashlar", "hewn", "rusticated", "rock", "tiled")
 MOTIFS = ("herringbone", "weave", "trim", "guilloche", "quatrefoil", "rosette")
 
 

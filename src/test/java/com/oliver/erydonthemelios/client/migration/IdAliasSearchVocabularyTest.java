@@ -26,7 +26,7 @@ class IdAliasSearchVocabularyTest {
             List<String> ids = paths.map(path -> path.getFileName().toString())
                     .filter(name -> name.endsWith(".json"))
                     .map(name -> name.substring(0, name.length() - 5)).toList();
-            assertEquals(2_940, ids.size(), "Catalogue coverage changed; review search categories");
+            assertEquals(3_156, ids.size(), "Catalogue coverage changed; review search categories");
             for (String id : ids) {
                 List<String> terms = IdAliasSearchVocabulary.termsForPath(id);
                 assertFalse(terms.isEmpty(), id);
@@ -45,6 +45,8 @@ class IdAliasSearchVocabularyTest {
         assertTerms("aganite_layer_vertical", "cladding", "panel");
         assertTerms("aganite_cylinder_large", "columns", "pillar", "round");
         assertTerms("aganite_cornice_small", "moulding", "molding", "trim");
+        assertTerms("aganite_tiled_cornice_small", "tiles", "grout", "moulding");
+        assertTerms("aganite_aged_tiled_cylinder_large", "tile", "weathered", "pillar");
         assertTerms("aganite_rock_block", "rough stone", "raw stone");
         assertTerms("aganite_guilloche_silver_block", "byzantine", "metal inlay");
         assertTerms("aganite_rosette_bronze_block", "rose", "rosette inlay");
@@ -91,7 +93,7 @@ class IdAliasSearchVocabularyTest {
     @Test
     void everySearchGroupHasMatchingEnglishGermanAndSpanishResources() throws IOException {
         Set<String> expected = Set.copyOf(IdAliasSearchVocabulary.translationKeys());
-        assertEquals(23, expected.size());
+        assertEquals(24, expected.size());
         for (String locale : List.of("en_us", "de_de", "es_es")) {
             JsonObject entries = languageEntries(locale);
             Set<String> actual = entries.keySet().stream()

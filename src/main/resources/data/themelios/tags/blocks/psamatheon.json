@@ -13,6 +13,10 @@
     "themelios:psamatheon_aged_slice_horizontal",
     "themelios:psamatheon_aged_slice_vertical",
     "themelios:psamatheon_aged_stairs",
+    "themelios:psamatheon_aged_tiled_cornice_large",
+    "themelios:psamatheon_aged_tiled_cornice_small",
+    "themelios:psamatheon_aged_tiled_cylinder_large",
+    "themelios:psamatheon_aged_tiled_cylinder_small",
     "themelios:psamatheon_aged_wall",
     "themelios:psamatheon_ashlar_block",
     "themelios:psamatheon_ashlar_cylinder_large",
@@ -92,6 +96,10 @@
     "themelios:psamatheon_slice_horizontal",
     "themelios:psamatheon_slice_vertical",
     "themelios:psamatheon_stairs",
+    "themelios:psamatheon_tiled_cornice_large",
+    "themelios:psamatheon_tiled_cornice_small",
+    "themelios:psamatheon_tiled_cylinder_large",
+    "themelios:psamatheon_tiled_cylinder_small",
     "themelios:psamatheon_wall"
   ]
 }

@@ -53,7 +53,9 @@
         "ashlar": "Quader",
         "hewn": "Behauen",
         "rusticated": "Bossiert",
-        "rock": "Fels"
+        "rock": "Fels",
+        "tiled": "Gefliest",
+        "aged_tiled": "Gealtert Gefliest"
       },
       "patterns": {
         "herringbone_bronze": "Bronze Fischgrät",
@@ -95,7 +97,9 @@
         "ashlar": "Sillar",
         "hewn": "Labrado",
         "rusticated": "Rusticado",
-        "rock": "Roca"
+        "rock": "Roca",
+        "tiled": "Embaldosado",
+        "aged_tiled": "Envejecido Embaldosado"
       },
       "patterns": {
         "herringbone_bronze": "Bronce Espiga",
@@ -116,6 +120,11 @@
     }
   },
   "tag_groups": {
+    "tiled": {
+      "en_us": "Tiled Stone",
+      "de_de": "Gefliester Stein",
+      "es_es": "Piedra embaldosada"
+    },
     "agate": {
       "en_us": "Agate",
       "de_de": "Achat",

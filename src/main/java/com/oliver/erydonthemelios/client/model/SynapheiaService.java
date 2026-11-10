@@ -118,12 +118,16 @@ final class SynapheiaService {
             return rulesByBlock.getOrDefault(blockId, List.of());
         }
 
+        SynapheiaManifest.Rule groutRuleFor(Identifier blockId) {
+            return rulesFor(blockId).stream().filter(rule -> rule.grout() != null).findFirst().orElse(null);
+        }
+
         SynapheiaManifest.Rule repeatRuleFor(Identifier blockId,
                                                Direction face,
                                                Identifier sourceSprite) {
             List<SynapheiaManifest.Rule> rules = rulesFor(blockId);
             for (SynapheiaManifest.Rule rule : rules) {
-                if (rule.method() == SynapheiaManifest.Method.REPEAT
+                if (rule.method() == SynapheiaManifest.Method.REPEAT && rule.grout() == null
                         && rule.tiles().contains(sourceSprite)) {
                     return null;
                 }

@@ -13,6 +13,10 @@
     "themelios:kelastrion_aged_slice_horizontal",
     "themelios:kelastrion_aged_slice_vertical",
     "themelios:kelastrion_aged_stairs",
+    "themelios:kelastrion_aged_tiled_cornice_large",
+    "themelios:kelastrion_aged_tiled_cornice_small",
+    "themelios:kelastrion_aged_tiled_cylinder_large",
+    "themelios:kelastrion_aged_tiled_cylinder_small",
     "themelios:kelastrion_aged_wall",
     "themelios:kelastrion_ashlar_block",
     "themelios:kelastrion_ashlar_cylinder_large",
@@ -92,6 +96,10 @@
     "themelios:kelastrion_slice_horizontal",
     "themelios:kelastrion_slice_vertical",
     "themelios:kelastrion_stairs",
+    "themelios:kelastrion_tiled_cornice_large",
+    "themelios:kelastrion_tiled_cornice_small",
+    "themelios:kelastrion_tiled_cylinder_large",
+    "themelios:kelastrion_tiled_cylinder_small",
     "themelios:kelastrion_wall"
   ]
 }

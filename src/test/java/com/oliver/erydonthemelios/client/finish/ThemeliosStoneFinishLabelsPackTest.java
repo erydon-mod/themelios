@@ -25,7 +25,7 @@ class ThemeliosStoneFinishLabelsPackTest {
             if (List.of("aged", "ashlar", "hewn", "rusticated", "rock", "diaphanes").stream()
                     .noneMatch(token -> List.of(path.split("_")).contains(token))) finishes.put(path, "mirror");
         }
-        assertEquals(2940, catalogue);
+        assertEquals(3156, catalogue);
         assertTrue(finishes.size() > 1000);
         finishes.put("aganite_block", "honed");
         finishes.put("aganite_herringbone_bronze_block", "polished");

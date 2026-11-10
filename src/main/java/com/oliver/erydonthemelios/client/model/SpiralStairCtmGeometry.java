@@ -12,7 +12,7 @@ import java.util.List;
  */
 final class SpiralStairCtmGeometry {
     private static final float CELL_SNAP_EPSILON = 0.001F;
-    private static final float RANGE_EPSILON = 0.000001F;
+    static final float RANGE_EPSILON = 0.000001F;
     private static final double AREA_EPSILON = 0.000000001D;
 
     private SpiralStairCtmGeometry() {
@@ -208,16 +208,16 @@ final class SpiralStairCtmGeometry {
         };
     }
 
-    private static float snapToCell(float value) {
+    static float snapToCell(float value) {
         float nearest = Math.round(value);
         return Math.abs(value - nearest) <= CELL_SNAP_EPSILON ? nearest : value;
     }
 
-    private static int floorCell(float value) {
+    static int floorCell(float value) {
         return (int) Math.floor(value);
     }
 
-    private static float clamp01(float value) {
+    static float clamp01(float value) {
         return Math.max(0.0F, Math.min(1.0F, value));
     }
 
@@ -253,7 +253,7 @@ final class SpiralStairCtmGeometry {
             this(x, y, z, color, lightmap, hasNormal, normalX, normalY, normalZ, Float.NaN, Float.NaN);
         }
 
-        private static Vertex interpolate(Vertex from, Vertex to, float amount) {
+        static Vertex interpolate(Vertex from, Vertex to, float amount) {
             boolean interpolateNormal = from.hasNormal && to.hasNormal;
             float normalX = interpolateNormal ? lerp(from.normalX, to.normalX, amount) : 0.0F;
             float normalY = interpolateNormal ? lerp(from.normalY, to.normalY, amount) : 0.0F;
@@ -305,6 +305,14 @@ final class SpiralStairCtmGeometry {
     }
 
     record Fragment(int cellS, int cellT, List<CellVertex> vertices) {
+        List<Vertex> spriteVertices(Direction face) {
+            return vertices.stream().map(cell -> {
+                Vertex vertex = cell.vertex();
+                return new Vertex(vertex.x(), vertex.y(), vertex.z(), vertex.color(), vertex.lightmap(),
+                        vertex.hasNormal(), vertex.normalX(), vertex.normalY(), vertex.normalZ(),
+                        u(face, cell), v(face, cell));
+            }).toList();
+        }
     }
 
     private record ProjectedVertex(Vertex vertex, float s, float t) {

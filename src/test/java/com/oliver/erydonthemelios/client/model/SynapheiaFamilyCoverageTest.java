@@ -36,7 +36,7 @@ final class SynapheiaFamilyCoverageTest {
             for (Path path : paths.filter(file -> file.toString().endsWith(".json")).toList()) {
                 String shape = path.getFileName().toString().replace(".json", "");
                 String suffix = SHAPE_SUFFIXES.stream().filter(shape::endsWith).findFirst().orElse(null);
-                if (suffix == null) {
+                if (suffix == null || shape.contains("_tiled_")) {
                     continue;
                 }
                 String fullBlock = shape.substring(0, shape.length() - suffix.length()) + "_block";

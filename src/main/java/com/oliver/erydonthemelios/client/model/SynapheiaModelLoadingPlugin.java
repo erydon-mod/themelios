@@ -4,6 +4,7 @@ import com.oliver.erydonthemelios.ErydonThemelios;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
 import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin;
+import net.minecraft.client.render.model.BakedModel;
 import net.minecraft.client.util.ModelIdentifier;
 import net.minecraft.resource.ResourceManager;
 import net.minecraft.util.Identifier;
@@ -60,21 +61,21 @@ public final class SynapheiaModelLoadingPlugin
     public void onInitializeModelLoader(SynapheiaManifest.Prepared prepared,
                                         ModelLoadingPlugin.Context pluginContext) {
         SynapheiaService.Snapshot snapshot = SynapheiaService.publish(prepared);
-        pluginContext.modifyModelAfterBake().register(CTM_PHASE, (model, context) -> {
-            model = CylinderCapGeometry.repair(context.id(), model);
-            if (model == null || !(context.id() instanceof ModelIdentifier modelId)
-                    || "inventory".equals(modelId.getVariant())) {
-                return model;
-            }
-            if (!ownsCtmModel(modelId)) {
-                return model;
-            }
-            Identifier blockId = new Identifier(modelId.getNamespace(), modelId.getPath());
-            if (snapshot.rulesFor(blockId).isEmpty()) {
-                return model;
-            }
-            return new SynapheiaRepeatBakedModel(model, modelId, blockId, snapshot);
-        });
+        pluginContext.modifyModelAfterBake().register(CTM_PHASE,
+                (model, context) -> wrapModel(context.id(), model, snapshot));
+    }
+
+    static BakedModel wrapModel(Identifier id, BakedModel model, SynapheiaService.Snapshot snapshot) {
+        model = CylinderCapGeometry.repair(id, model);
+        if (model == null || !(id instanceof ModelIdentifier modelId)
+                || !ErydonThemelios.MOD_ID.equals(modelId.getNamespace())) return model;
+        Identifier blockId = new Identifier(modelId.getNamespace(), modelId.getPath());
+        if ("inventory".equals(modelId.getVariant())) {
+            var groutRule = snapshot.groutRuleFor(blockId);
+            return groutRule == null ? model : new SynapheiaGroutPreviewModel(model, groutRule);
+        }
+        return snapshot.rulesFor(blockId).isEmpty() ? model
+                : new SynapheiaRepeatBakedModel(model, modelId, blockId, snapshot);
     }
 
     private static Map<String, Object> fields(Object... entries) {

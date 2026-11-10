@@ -2147,14 +2147,14 @@ final class ModBlockIds {
             "striatus_rusticated_layer_vertical"
     ), "layer_vertical");
 
-    static final List<String> CYLINDER_SMALLS = cylinderIds("cylinder_small");
-    static final List<String> CYLINDER_LARGES = cylinderIds("cylinder_large");
     private static final List<String> CORNICE_MATERIALS = List.of(
             "aganite", "aterzon", "borealis", "brectite", "calacattum", "chalstrom", "chrysonyx",
             "etruscus", "gelastrum", "glacium", "hesperion", "imperium", "kelastrion", "kylorion",
             "latmion", "laurentium", "mielonyx", "nerium", "noxoplis", "porphyros", "portorium",
             "psamatheon", "rosinium", "sanguenite", "selenephos", "solistra", "striatus"
     );
+    static final List<String> CYLINDER_SMALLS = cylinderIds("cylinder_small");
+    static final List<String> CYLINDER_LARGES = cylinderIds("cylinder_large");
     static final List<String> CORNICE_SMALLS = corniceIds("cornice_small");
     static final List<String> CORNICE_LARGES = corniceIds("cornice_large");
 
@@ -2169,17 +2169,21 @@ final class ModBlockIds {
     }
 
     private static List<String> cylinderIds(String shapeName) {
-        return POSTS.stream()
-                .map(name -> replacePostSuffix(name, shapeName))
-                .toList();
+        return Stream.concat(POSTS.stream().map(name -> replacePostSuffix(name, shapeName)),
+                tiledIds(shapeName)).toList();
     }
 
     private static List<String> corniceIds(String shapeName) {
-        return CORNICE_MATERIALS.stream()
+        Stream<String> base = CORNICE_MATERIALS.stream()
                 .flatMap(material -> Stream.of(
                         material + "_" + shapeName,
-                        material + "_aged_" + shapeName))
-                .toList();
+                        material + "_aged_" + shapeName));
+        return Stream.concat(base, tiledIds(shapeName)).toList();
+    }
+
+    private static Stream<String> tiledIds(String shapeName) {
+        return CORNICE_MATERIALS.stream().flatMap(material -> Stream.of(
+                material + "_tiled_" + shapeName, material + "_aged_tiled_" + shapeName));
     }
 
     private static String replacePostSuffix(String name, String shapeName) {

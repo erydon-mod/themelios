@@ -1261,6 +1261,11 @@
                         "prefix":  "optifine/ctm/striatus_rusticated/"
                     },
                     {
+                        "type":  "directory",
+                        "source":  "optifine/ctm/tiled_grout",
+                        "prefix":  "optifine/ctm/tiled_grout/"
+                    },
+                    {
                         "type":  "filter",
                         "pattern":  {
                                         "namespace":  "minecraft",

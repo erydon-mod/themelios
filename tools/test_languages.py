@@ -15,10 +15,10 @@ class LanguageCoverageTest(unittest.TestCase):
 
     def test_all_registered_names_and_live_search_groups_have_three_languages(self):
         report = languages.synchronise(check=True)
-        self.assertEqual(2940, report["registered_blocks"])
-        self.assertEqual(3117, report["language_keys"])
-        self.assertEqual(23, report["search_groups"])
-        self.assertEqual(131, report["exported_item_tags"])
+        self.assertEqual(3156, report["registered_blocks"])
+        self.assertEqual(3335, report["language_keys"])
+        self.assertEqual(24, report["search_groups"])
+        self.assertEqual(132, report["exported_item_tags"])
 
     def test_generation_preserves_existing_names_and_never_copies_ui_fallbacks(self):
         english = {"block.themelios.aganite_block": "Aganite Block",
@@ -56,7 +56,7 @@ class LanguageCoverageTest(unittest.TestCase):
 
     def test_every_owned_item_tag_has_explicit_or_material_derived_labels(self):
         keys = languages.item_tag_keys(languages.ROOT)
-        self.assertEqual(131, len(keys))
+        self.assertEqual(132, len(keys))
         self.assertFalse(any(key.startswith(("tag.item.minecraft.", "tag.item.c.")) for key in keys))
         for name in keys.values():
             for language in languages.LANGUAGES:

@@ -110,9 +110,21 @@ final class SynapheiaManifest {
         Set<Identifier> matchTiles = Set.copyOf(parseTextureIds(
                 properties.getProperty("matchTiles", ""), resourceId));
         int priority = parseInt(properties.getProperty("priority", "0"), "priority", resourceId);
+        SynapheiaRepeatSelection selection;
+        SynapheiaGrout grout;
+        try {
+            selection = SynapheiaRepeatSelection.fromProperties(properties);
+            String groutValue = properties.getProperty("synapheiaGrout");
+            grout = groutValue == null ? null : SynapheiaGrout.parse(groutValue);
+        } catch (IllegalArgumentException exception) {
+            throw invalid(resourceId, exception.getMessage());
+        }
+        if (grout != null && (method != Method.REPEAT || selection != SynapheiaRepeatSelection.STAGGERED_RANDOM)) {
+            throw invalid(resourceId, "shared grout requires staggered repeat");
+        }
 
         return new Rule(resourceId, sourcePack, method, List.copyOf(tiles), faces,
-                Set.copyOf(blocks), matchTiles, innerSeams, priority, layer);
+                Set.copyOf(blocks), matchTiles, innerSeams, priority, layer, selection, grout);
     }
 
     static Set<Identifier> parseBlocks(String value) {
@@ -333,7 +345,15 @@ final class SynapheiaManifest {
                 Set<Identifier> matchTiles,
                 boolean innerSeams,
                 int priority,
-                OverlayLayer layer) {
+                OverlayLayer layer,
+                SynapheiaRepeatSelection selection,
+                SynapheiaGrout grout) {
+        Rule(Identifier resourceId, String sourcePack, Method method, List<Identifier> tiles, Set<Direction> faces,
+             Set<Identifier> blocks, Set<Identifier> matchTiles, boolean innerSeams, int priority, OverlayLayer layer) {
+            this(resourceId, sourcePack, method, tiles, faces, blocks, matchTiles, innerSeams, priority, layer,
+                    SynapheiaRepeatSelection.GRID, null);
+        }
+
         String id() {
             return resourceId + "@" + sourcePack;
         }

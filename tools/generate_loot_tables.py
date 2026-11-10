@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_BLOCKS = 2940
+EXPECTED_BLOCKS = 3156
 SHAPES = ("slice_horizontal", "slice_vertical", "layer_vertical", "cylinder_small",
           "cylinder_large", "cornice_small", "cornice_large", "block", "slab",
           "stairs", "wall", "post", "layer")
@@ -35,7 +35,7 @@ def canonical_ids(root: Path = ROOT) -> list[str]:
     with (resources / "data/themelios/id_migration.tsv").open(encoding="utf-8-sig") as stream:
         legacy = {row["old_path"] for row in csv.DictReader(stream, delimiter="\t")}
     if len(ids) != EXPECTED_BLOCKS or ids != items or ids.intersection(legacy):
-        raise ValueError("Expected 2,940 canonical placed blocks/items without duplicate legacy aliases")
+        raise ValueError(f"Expected {EXPECTED_BLOCKS:,} canonical placed blocks/items without duplicate legacy aliases")
     return sorted(ids)
 
 

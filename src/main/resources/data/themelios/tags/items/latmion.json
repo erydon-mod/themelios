@@ -13,6 +13,10 @@
     "themelios:latmion_aged_slice_horizontal",
     "themelios:latmion_aged_slice_vertical",
     "themelios:latmion_aged_stairs",
+    "themelios:latmion_aged_tiled_cornice_large",
+    "themelios:latmion_aged_tiled_cornice_small",
+    "themelios:latmion_aged_tiled_cylinder_large",
+    "themelios:latmion_aged_tiled_cylinder_small",
     "themelios:latmion_aged_wall",
     "themelios:latmion_ashlar_block",
     "themelios:latmion_ashlar_cylinder_large",
@@ -92,6 +96,10 @@
     "themelios:latmion_slice_horizontal",
     "themelios:latmion_slice_vertical",
     "themelios:latmion_stairs",
+    "themelios:latmion_tiled_cornice_large",
+    "themelios:latmion_tiled_cornice_small",
+    "themelios:latmion_tiled_cylinder_large",
+    "themelios:latmion_tiled_cylinder_small",
     "themelios:latmion_wall"
   ]
 }
