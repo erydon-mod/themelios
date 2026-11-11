@@ -21,7 +21,7 @@ final class ThemeliosJeiInfoTest {
         try (var files = Files.list(Path.of("src/main/resources/assets/themelios/blockstates"))) {
             paths = files.map(path -> path.getFileName().toString().replace(".json", "")).toList();
         }
-        assertEquals(3156, paths.size());
+        assertEquals(3588, paths.size());
         for (ThemeliosJeiInfo page : ThemeliosJeiInfo.values()) {
             assertTrue(paths.stream().anyMatch(page::matches), page.translationKey());
         }

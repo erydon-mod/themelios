@@ -1,9 +1,12 @@
 package com.oliver.erydonthemelios;
 
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 
 final class ModBlockIds {
+    private static final Set<String> TILED_BASIC_SHAPES = Set.of(
+            "block", "slab", "stairs", "layer", "layer_vertical", "slice_horizontal", "slice_vertical", "post");
     private static final List<String> ROCK_MATERIALS = List.of(
             "aganite", "aterzon", "borealis", "brectite", "calacattum", "chalstrom", "chrysonyx",
             "etruscus", "gelastrum", "glacium", "hesperion", "imperium", "kelastrion", "kylorion",
@@ -2162,15 +2165,16 @@ final class ModBlockIds {
     }
 
     private static List<String> withRock(List<String> ids, String shapeName) {
-        return Stream.concat(
+        Stream<String> base = Stream.concat(
                 ids.stream(),
                 ROCK_MATERIALS.stream().map(material -> material + "_rock_" + shapeName)
-        ).toList();
+        );
+        return TILED_BASIC_SHAPES.contains(shapeName)
+                ? Stream.concat(base, tiledIds(shapeName)).toList() : base.toList();
     }
 
     private static List<String> cylinderIds(String shapeName) {
-        return Stream.concat(POSTS.stream().map(name -> replacePostSuffix(name, shapeName)),
-                tiledIds(shapeName)).toList();
+        return POSTS.stream().map(name -> replacePostSuffix(name, shapeName)).toList();
     }
 
     private static List<String> corniceIds(String shapeName) {
@@ -2182,7 +2186,7 @@ final class ModBlockIds {
     }
 
     private static Stream<String> tiledIds(String shapeName) {
-        return CORNICE_MATERIALS.stream().flatMap(material -> Stream.of(
+        return ROCK_MATERIALS.stream().flatMap(material -> Stream.of(
                 material + "_tiled_" + shapeName, material + "_aged_tiled_" + shapeName));
     }
 

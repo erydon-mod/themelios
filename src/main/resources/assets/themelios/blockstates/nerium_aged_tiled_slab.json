@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/nerium_aged/erydon/block/slab/nerium_slab_aged"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/nerium_aged/erydon/block/slab/nerium_slab_top_aged"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/nerium_aged/erydon/block/block/nerium_block_aged"
+    }
+  }
+}

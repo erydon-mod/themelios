@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/psamatheon/erydon/block/slab/psamatheon_slab"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/psamatheon/erydon/block/slab/psamatheon_slab_top"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/psamatheon/erydon/block/block/psamatheon_block"
+    }
+  }
+}

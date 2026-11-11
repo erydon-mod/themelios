@@ -27,7 +27,7 @@ final class LanguageCoverageTest {
                         ModBlockIds.CORNICE_SMALLS, ModBlockIds.CORNICE_LARGES)
                 .flatMap(List::stream).map(ThemeliosIdMigration::canonicalPath)
                 .map(path -> "block.themelios." + path).collect(Collectors.toSet());
-        assertEquals(3156, expected.size());
+        assertEquals(3588, expected.size());
         Set<String> englishKeys = null;
         for (String language : List.of("en_us", "de_de", "es_es")) {
             Path path = Path.of("src/main/resources/assets/themelios/lang", language + ".json");

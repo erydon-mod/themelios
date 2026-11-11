@@ -12,7 +12,8 @@ from sync_languages import LANGUAGES, PREFIX, localized_name, read
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "src/main/resources/assets"
-SHAPES = ("cornice_small", "cornice_large", "cylinder_small", "cylinder_large")
+BASIC_SHAPES = ("block", "slab", "stairs", "layer", "layer_vertical", "slice_horizontal", "slice_vertical", "post")
+SHAPES = BASIC_SHAPES + ("cornice_small", "cornice_large", "cylinder_small", "cylinder_large")
 DARK_GROUT = {"calacattum", "glacium", "latmion", "mielonyx", "rosinium", "striatus"}
 SHARED_GROUT = Path("minecraft/textures/optifine/ctm/tiled_grout")
 STAGGERED_PHASES = (*range(0, 36, 2), *range(1, 36, 2))
@@ -20,6 +21,43 @@ STAGGERED_PHASES = (*range(0, 36, 2), *range(1, 36, 2))
 
 def json_bytes(value, indent=2):
     return (json.dumps(value, ensure_ascii=False, indent=indent) + "\n").encode("utf-8")
+
+
+def clone_basic_shape(outputs, material, stock, shape):
+    """Keep Themelios's model closure separate from ERYDON's installed resources."""
+    bank = f"minecraft:optifine/ctm/{stock}/0"
+    cloned = {}
+
+    def clone_model(model_id):
+        namespace, path = model_id.split(":", 1) if ":" in model_id else ("minecraft", model_id)
+        if namespace == "minecraft" or not path.rsplit("/", 1)[-1].startswith(material + "_"):
+            return model_id
+        if model_id in cloned:
+            return cloned[model_id]
+        target = f"themelios:block/tiled/{stock}/{namespace}/{path}"
+        cloned[model_id] = target
+        model = read(ASSETS / namespace / "models" / (path + ".json"))
+        if "parent" in model:
+            model["parent"] = clone_model(model["parent"])
+        for key, value in model.get("textures", {}).items():
+            if not value.startswith("#"):
+                model["textures"][key] = bank
+        outputs[ASSETS / "themelios/models/block/tiled" / stock / namespace / (path + ".json")] = json_bytes(model)
+        return target
+
+    def rewrite(value):
+        if isinstance(value, dict):
+            return {key: clone_model(item) if key in ("model", "parent") else rewrite(item)
+                    for key, item in value.items()}
+        if isinstance(value, list):
+            return [rewrite(item) for item in value]
+        return value
+
+    source_id = f"{stock}_{shape}"
+    tiled_id = f"{stock}_tiled_{shape}"
+    for folder in ("themelios/blockstates", "themelios/models/item"):
+        document = rewrite(read(ASSETS / folder / (source_id + ".json")))
+        outputs[ASSETS / folder / (tiled_id + ".json")] = json_bytes(document)
 
 
 def resources():
@@ -36,19 +74,22 @@ def resources():
                 base_id = f"{stock}_{shape}"
                 tiled_id = f"{tiled}_{shape}"
                 block_ids.append(tiled_id)
-                parent = read(ASSETS / "themelios/models/item" / (base_id + ".json"))["parent"]
-                namespace, model_path = parent.split(":", 1)
-                component = ASSETS / namespace / "models" / (model_path + ".json")
-                tiled_parent = parent.rsplit("/", 1)[0] + "/" + tiled_id
-                for folder in ("themelios/blockstates", "themelios/models/item"):
-                    source = ASSETS / folder / (base_id + ".json")
-                    target = ASSETS / folder / (tiled_id + ".json")
-                    outputs[target] = source.read_bytes().replace(parent.encode(), tiled_parent.encode())
-                source_model = read(component)
-                source_model["textures"] = {
-                    key: f"minecraft:{stock_bank}/0" for key in source_model["textures"]
-                }
-                outputs[component.with_name(tiled_id + ".json")] = json_bytes(source_model)
+                if shape in BASIC_SHAPES:
+                    clone_basic_shape(outputs, material, stock, shape)
+                else:
+                    parent = read(ASSETS / "themelios/models/item" / (base_id + ".json"))["parent"]
+                    namespace, model_path = parent.split(":", 1)
+                    component = ASSETS / namespace / "models" / (model_path + ".json")
+                    tiled_parent = parent.rsplit("/", 1)[0] + "/" + tiled_id
+                    for folder in ("themelios/blockstates", "themelios/models/item"):
+                        source = ASSETS / folder / (base_id + ".json")
+                        target = ASSETS / folder / (tiled_id + ".json")
+                        outputs[target] = source.read_bytes().replace(parent.encode(), tiled_parent.encode())
+                    source_model = read(component)
+                    source_model["textures"] = {
+                        key: f"minecraft:{stock_bank}/0" for key in source_model["textures"]
+                    }
+                    outputs[component.with_name(tiled_id + ".json")] = json_bytes(source_model)
 
                 key = PREFIX + tiled_id
                 display = languages["en_us"][PREFIX + base_id]

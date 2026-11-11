@@ -26,7 +26,7 @@ class IdAliasSearchVocabularyTest {
             List<String> ids = paths.map(path -> path.getFileName().toString())
                     .filter(name -> name.endsWith(".json"))
                     .map(name -> name.substring(0, name.length() - 5)).toList();
-            assertEquals(3_156, ids.size(), "Catalogue coverage changed; review search categories");
+            assertEquals(3_588, ids.size(), "Catalogue coverage changed; review search categories");
             for (String id : ids) {
                 List<String> terms = IdAliasSearchVocabulary.termsForPath(id);
                 assertFalse(terms.isEmpty(), id);

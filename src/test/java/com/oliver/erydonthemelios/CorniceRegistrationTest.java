@@ -1,7 +1,9 @@
 package com.oliver.erydonthemelios;
 
+import com.oliver.erydonthemelios.migration.ThemeliosIdMigration;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -27,5 +29,23 @@ final class CorniceRegistrationTest {
                         ModBlockIds.CORNICE_SMALLS.stream(),
                         ModBlockIds.CORNICE_LARGES.stream())
                 .anyMatch(name -> name.matches(".*_cornice_(small|large)_aged")));
+    }
+
+    @Test
+    void allRegisteredFamiliesHaveOneCanonicalIdAndMatchingTiledForms() {
+        var families = List.of(ModBlockIds.FULL_BLOCKS, ModBlockIds.SLABS, ModBlockIds.STAIRS,
+                ModBlockIds.WALLS, ModBlockIds.POSTS, ModBlockIds.HORIZONTAL_SLICES, ModBlockIds.VERTICAL_SLICES,
+                ModBlockIds.LAYERS, ModBlockIds.VERTICAL_LAYERS, ModBlockIds.CYLINDER_SMALLS,
+                ModBlockIds.CYLINDER_LARGES, ModBlockIds.CORNICE_SMALLS, ModBlockIds.CORNICE_LARGES);
+        var registered = families.stream().flatMap(List::stream).toList();
+        assertEquals(3588, registered.size());
+        assertEquals(registered.size(), registered.stream().distinct().count(),
+                "Derived cylinder lists must not duplicate the Tiled post material family");
+        assertEquals(registered.size(), registered.stream().map(ThemeliosIdMigration::canonicalPath).distinct().count());
+        assertEquals(648, registered.stream().filter(name -> name.contains("_tiled_")).count());
+        for (var family : families) {
+            long tiled = family.stream().filter(name -> name.contains("_tiled_")).count();
+            assertEquals(family == ModBlockIds.WALLS ? 0 : 54, tiled);
+        }
     }
 }

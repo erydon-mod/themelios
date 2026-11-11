@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "themelios:block/tiled/chalstrom/themelios/block/block/chalstrom_block"
+    }
+  }
+}

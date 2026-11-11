@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/calacattum_aged/erydon/block/slab/calacattum_slab_aged"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/calacattum_aged/erydon/block/slab/calacattum_slab_top_aged"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/calacattum_aged/erydon/block/block/calacattum_block_aged"
+    }
+  }
+}

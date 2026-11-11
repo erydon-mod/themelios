@@ -150,7 +150,7 @@ final class SynapheiaFamilyCoverageTest {
                         new ModelIdentifier(id("erydon:" + slab), "type=bottom")), slab);
             }
         }
-        assertEquals(720, checked, "All 240 material/finish slabs have three placed variants.");
+        assertEquals(882, checked, "All 294 material/finish slabs have three placed variants.");
         assertFalse(SynapheiaModelLoadingPlugin.ownsCtmModel(id("themelios:aganite_slab")),
                 "Component model resources are not placed blockstate models.");
         assertFalse(SynapheiaModelLoadingPlugin.ownsCtmModel(

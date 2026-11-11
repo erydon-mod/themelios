@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/kylorion/erydon/block/slab/kylorion_slab"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/kylorion/erydon/block/slab/kylorion_slab_top"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/kylorion/erydon/block/block/kylorion_block"
+    }
+  }
+}

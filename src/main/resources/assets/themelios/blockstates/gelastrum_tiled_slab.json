@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/gelastrum/erydon/block/slab/gelastrum_slab"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/gelastrum/erydon/block/slab/gelastrum_slab_top"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/gelastrum/erydon/block/block/gelastrum_block"
+    }
+  }
+}

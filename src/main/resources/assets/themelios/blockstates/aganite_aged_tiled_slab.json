@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/aganite_aged/erydon/block/slab/aganite_slab_aged"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/aganite_aged/erydon/block/slab/aganite_slab_top_aged"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/aganite_aged/erydon/block/block/aganite_block_aged"
+    }
+  }
+}

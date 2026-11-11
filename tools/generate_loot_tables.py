@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_BLOCKS = 3156
+EXPECTED_BLOCKS = 3588
 SHAPES = ("slice_horizontal", "slice_vertical", "layer_vertical", "cylinder_small",
           "cylinder_large", "cornice_small", "cornice_large", "block", "slab",
           "stairs", "wall", "post", "layer")

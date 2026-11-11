@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/brectite/erydon/block/slab/brectite_slab"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/brectite/erydon/block/slab/brectite_slab_top"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/brectite/erydon/block/block/brectite_block"
+    }
+  }
+}

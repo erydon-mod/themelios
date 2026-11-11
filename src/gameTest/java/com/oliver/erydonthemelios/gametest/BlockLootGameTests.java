@@ -93,7 +93,7 @@ public final class BlockLootGameTests {
         results.check("vanilla_positive_control", Blocks.DIRT.getDefaultState(), Items.DIRT, 1);
         List<Block> blocks = Registries.BLOCK.stream()
                 .filter(block -> Registries.BLOCK.getId(block).getNamespace().equals("themelios")).toList();
-        context.assertTrue(blocks.size() == 3156, "Exercise all 3,156 canonical Themelios blocks");
+        context.assertTrue(blocks.size() == 3588, "Exercise all 3,588 canonical Themelios blocks");
         int stackables = 0, slabs = 0, cornices = 0;
         HashSet<Class<?>> orientationSamples = new HashSet<>();
         for (Block block : blocks) {
@@ -128,8 +128,8 @@ public final class BlockLootGameTests {
                 }
             }
         }
-        context.assertTrue(stackables == 1200 && orientationSamples.size() == 5 && slabs == 240 && cornices == 216,
-                "Cover all five 240-member stackable families, all slabs, and both 108-member cornice sizes");
+        context.assertTrue(stackables == 1470 && orientationSamples.size() == 5 && slabs == 294 && cornices == 216,
+                "Cover all five 294-member stackable families, all slabs, and both 108-member cornice sizes");
         for (var alias : ThemeliosIdMigration.aliases()) {
             Block canonical = Registries.BLOCK.get(alias.canonicalId());
             context.assertTrue(Registries.BLOCK.get(alias.oldId()) == canonical

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "themelios:block/tiled/mielonyx/themelios/block/block/mielonyx_block"
+    }
+  }
+}

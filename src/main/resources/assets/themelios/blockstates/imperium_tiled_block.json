@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "themelios:block/tiled/imperium/themelios/block/block/imperium_block"
+    }
+  }
+}

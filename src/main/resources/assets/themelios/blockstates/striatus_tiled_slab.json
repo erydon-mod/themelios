@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/striatus/erydon/block/slab/striatus_slab"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/striatus/erydon/block/slab/striatus_slab_top"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/striatus/erydon/block/block/striatus_block"
+    }
+  }
+}
