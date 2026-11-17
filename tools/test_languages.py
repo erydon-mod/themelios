@@ -16,7 +16,7 @@ class LanguageCoverageTest(unittest.TestCase):
     def test_all_registered_names_and_live_search_groups_have_three_languages(self):
         report = languages.synchronise(check=True)
         self.assertEqual(3588, report["registered_blocks"])
-        self.assertEqual(3767, report["language_keys"])
+        self.assertEqual(3802, report["language_keys"])
         self.assertEqual(24, report["search_groups"])
         self.assertEqual(132, report["exported_item_tags"])
 

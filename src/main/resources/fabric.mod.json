@@ -16,6 +16,9 @@
   "license": "LicenseRef-Oliver-Restricted-1.0",
   "environment": "*",
   "entrypoints": {
+    "modmenu": [
+      "com.oliver.erydonthemelios.client.config.ThemeliosModMenuIntegration"
+    ],
     "main": [
       "com.oliver.erydonthemelios.ErydonThemelios"
     ],
@@ -47,6 +50,7 @@
     "java": ">=17"
   },
   "suggests": {
+    "modmenu": "*",
     "roughlyenoughitems": "*",
     "jei": "*",
     "emi": "*",
