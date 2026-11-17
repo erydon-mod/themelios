@@ -139,6 +139,7 @@ final class TextureAliasTestSupport {
     static class FakePack implements ResourcePack {
         private final ResourcePackInfo info;
         private final Map<Identifier, byte[]> resources = new LinkedHashMap<>();
+        private final Map<Identifier, Integer> supplierReads = new LinkedHashMap<>();
         private int closeCount;
 
         FakePack(String id) {
@@ -162,6 +163,10 @@ final class TextureAliasTestSupport {
             return closeCount;
         }
 
+        int supplierReads(Identifier id) {
+            return supplierReads.getOrDefault(id, 0);
+        }
+
         @Override
         public InputSupplier<InputStream> openRoot(String... segments) {
             return null;
@@ -174,7 +179,10 @@ final class TextureAliasTestSupport {
                     : null;
             return value == null
                     ? null
-                    : () -> new ByteArrayInputStream(value);
+                    : () -> {
+                        supplierReads.merge(id, 1, Integer::sum);
+                        return new ByteArrayInputStream(value);
+                    };
         }
 
         @Override
@@ -193,7 +201,10 @@ final class TextureAliasTestSupport {
                     .sorted(Map.Entry.comparingByKey())
                     .forEach(entry -> consumer.accept(
                             entry.getKey(),
-                            () -> new ByteArrayInputStream(entry.getValue())
+                            () -> {
+                                supplierReads.merge(entry.getKey(), 1, Integer::sum);
+                                return new ByteArrayInputStream(entry.getValue());
+                            }
                     ));
         }
 
