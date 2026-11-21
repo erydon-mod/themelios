@@ -19,3 +19,9 @@
 
 # Preserve the exact upstream bytes recorded in THIRD_PARTY_NOTICES.md.
 /licenses/gradle-wrapper/LICENSE text eol=lf
+
+# Keep shared settings assets and their packaged font notice hash-stable.
+/src/main/resources/assets/themelios/font/*.ttf binary
+/src/main/resources/assets/themelios/font/*.json text eol=lf
+/src/main/resources/assets/themelios/font/OFL-1.1.txt text eol=lf
+/src/main/resources/assets/themelios/textures/gui/*.png.mcmeta text eol=lf
