@@ -69,3 +69,14 @@ approved export; never resize an entire animation atlas as if it were one frame.
 The matching `tools/test_branding.py` checks rejection of damaged, mistimed,
 unreferenced or oversized branding assets. Gradle source/resource checks run
 these gates automatically; resource-pack CI runs the same source audit.
+
+## Settings menus
+
+The standalone settings renderer uses the shared marble panel, Portorium controls,
+bronze frame and slim scrollbar artwork with Oliver's authorisation. The exact
+asset hashes and original paths are recorded in `config/client-settings-style-assets.json`;
+see [docs/SETTINGS_STYLE.md](docs/SETTINGS_STYLE.md). Approved logos and emblems are
+unchanged. An unmodified Cinzel Regular font is bundled for headers and controls,
+with its full SIL OFL 1.1 notice at
+`src/main/resources/assets/themelios/font/OFL-1.1.txt`. Body copy uses Minecraft's
+default font at its normal scale.

@@ -52,3 +52,16 @@ it is not bundled in Themelios' mod JAR.
 [BRANDING.md](BRANDING.md) records the Portorium artwork provenance and the
 Cinzel rendered-lettering attribution. These notices do not change the
 licences of Themelios' own code or assets.
+
+## Cinzel settings font
+
+- Component: Cinzel Regular, version 2.000, unmodified.
+- Designer: Natanael Gama; copyright 2020 The Cinzel Project Authors.
+- Source: <https://github.com/NDISCOVER/Cinzel>.
+- Runtime path: `src/main/resources/assets/themelios/font/cinzel.ttf`.
+- Licence: SIL Open Font License 1.1, with the full copyright and licence text at
+  [src/main/resources/assets/themelios/font/OFL-1.1.txt](src/main/resources/assets/themelios/font/OFL-1.1.txt).
+
+This runtime font is separate from the rendered lettering in the existing
+branding images. Shared GUI textures retain Oliver's restricted licence; their
+provenance is recorded in [docs/SETTINGS_STYLE.md](docs/SETTINGS_STYLE.md).
