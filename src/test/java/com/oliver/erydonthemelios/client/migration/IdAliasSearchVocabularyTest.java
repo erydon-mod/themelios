@@ -89,10 +89,10 @@ class IdAliasSearchVocabularyTest {
     }
 
     @Test
-    void everySearchGroupHasMatchingEnglishGermanAndSpanishResources() throws IOException {
+    void everySearchGroupHasMatchingResourcesInAllFiveLanguages() throws IOException {
         Set<String> expected = Set.copyOf(IdAliasSearchVocabulary.translationKeys());
         assertEquals(23, expected.size());
-        for (String locale : List.of("en_us", "de_de", "es_es")) {
+        for (String locale : List.of("en_us", "de_de", "es_es", "fr_fr", "ja_jp")) {
             JsonObject entries = languageEntries(locale);
             Set<String> actual = entries.keySet().stream()
                     .filter(key -> key.startsWith("search.themelios.")).collect(Collectors.toSet());
@@ -130,6 +130,15 @@ class IdAliasSearchVocabularyTest {
             assertTrue(rosette.containsAll(List.of("rosa", "incrustación", "rose",
                     "themelios:aganite_block_bronzerose")));
             assertSame(rosette, IdAliasSearchVocabulary.termsForPath("aganite_block_bronzerose"));
+
+            Language.setInstance(language(languageEntries("fr_fr")));
+            assertTerms("aganite_cylinder_small", "poli", "adouci", "miroir", "colonne");
+            assertTerms("aganite_cornice_small", "corniche", "moulure");
+            assertTerms("aganite_guilloche_silver_block", "byzantin", "guilloche", "motif guilloché");
+            Language.setInstance(language(languageEntries("ja_jp")));
+            assertTerms("aganite_cylinder_small", "研磨", "つや消し研磨", "鏡面", "円柱");
+            assertTerms("aganite_cornice_small", "コーニス", "繰形");
+            assertTerms("aganite_guilloche_silver_block", "ビザンティン", "ギヨシェ", "金属象嵌");
 
             Language.setInstance(german);
             List<String> restored = IdAliasSearchVocabulary.termsForPath("aganite_stairs");

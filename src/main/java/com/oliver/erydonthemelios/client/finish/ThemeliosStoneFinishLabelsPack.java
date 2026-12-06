@@ -43,6 +43,8 @@ public final class ThemeliosStoneFinishLabelsPack implements ResourcePack {
                 case "en_us" -> Map.of("honed", "Honed", "polished", "Polished", "mirror", "Ganosis");
                 case "de_de" -> Map.of("honed", "Geschliffen", "polished", "Poliert", "mirror", "Ganosis");
                 case "es_es" -> Map.of("honed", "Apomazado", "polished", "Pulido", "mirror", "Ganosis");
+                case "fr_fr" -> Map.of("honed", "Finition adoucie", "polished", "Finition polie", "mirror", "Ganosis");
+                case "ja_jp" -> Map.of("honed", "つや消し研磨", "polished", "研磨", "mirror", "ガノーシス");
                 default -> throw new IllegalArgumentException("Unsupported finish language " + language.getKey());
             };
             JsonObject labels = new JsonObject();
@@ -73,7 +75,7 @@ public final class ThemeliosStoneFinishLabelsPack implements ResourcePack {
 
     static Map<String, Map<String, String>> readLanguages() throws IOException {
         Map<String, Map<String, String>> result = new LinkedHashMap<>();
-        for (String language : List.of("en_us", "de_de", "es_es")) {
+        for (String language : List.of("en_us", "de_de", "es_es", "fr_fr", "ja_jp")) {
             String path = "/assets/themelios/lang/" + language + ".json";
             try (InputStream input = ThemeliosStoneFinishLabelsPack.class.getResourceAsStream(path)) {
                 if (input == null) throw new IOException("Missing bundled language " + path);

@@ -1,5 +1,5 @@
 {
-  "description": "Shared material-first naming vocabulary, aligned with ERYDON German and Spanish names. Existing authored translations take precedence.",
+  "description": "Shared naming vocabulary for German, Spanish, French and Japanese. Existing authored translations take precedence; French inflection and Japanese word order are handled by sync_languages.py.",
   "materials": {
     "aganite": "Aganite",
     "aterzon": "Aterzon",
@@ -113,353 +113,597 @@
         "bronze": "Bronce",
         "silver": "Plata"
       }
+    },
+    "fr_fr": {
+      "and": "et",
+      "inlay": "incrustation",
+      "forms": {
+        "block": "Bloc",
+        "slab": "Dalle",
+        "stairs": "Escalier",
+        "wall": "Muret",
+        "post": "Poteau",
+        "slice_horizontal": "Tranche horizontale",
+        "slice_vertical": "Tranche verticale",
+        "layer": "Couche",
+        "layer_vertical": "Couche verticale",
+        "cylinder_small": "Petit cylindre",
+        "cylinder_large": "Grand cylindre",
+        "cornice_small": "Petite corniche",
+        "cornice_large": "Grande corniche"
+      },
+      "feminine_forms": [
+        "slab",
+        "slice_horizontal",
+        "slice_vertical",
+        "layer",
+        "layer_vertical",
+        "cornice_small",
+        "cornice_large"
+      ],
+      "finishes": {
+        "aged": "vieilli",
+        "ashlar": "taillé",
+        "hewn": "équarri",
+        "rusticated": "à bossages",
+        "rock": "brut",
+        "tiled": "carrelé",
+        "aged_tiled": "carrelé et vieilli"
+      },
+      "feminine_finishes": {
+        "aged": "vieillie",
+        "ashlar": "taillée",
+        "hewn": "équarrie",
+        "rusticated": "à bossages",
+        "rock": "brute",
+        "tiled": "carrelée",
+        "aged_tiled": "carrelée et vieillie"
+      },
+      "patterns": {
+        "herringbone_bronze": "à chevrons incrustés de bronze",
+        "herringbone_grout": "à chevrons jointoyés",
+        "weave_bronze": "à motif tressé incrusté de bronze",
+        "weave_grout": "à motif tressé jointoyé"
+      },
+      "motifs": {
+        "guilloche": "guilloché",
+        "quatrefoil": "quadrilobe",
+        "rosette": "rosace",
+        "trim": "bordure"
+      },
+      "metals": {
+        "bronze": "bronze",
+        "silver": "argent"
+      }
+    },
+    "ja_jp": {
+      "and": "と",
+      "inlay": "象嵌",
+      "forms": {
+        "block": "ブロック",
+        "slab": "ハーフブロック",
+        "stairs": "階段",
+        "wall": "塀",
+        "post": "支柱",
+        "slice_horizontal": "水平スライス",
+        "slice_vertical": "垂直スライス",
+        "layer": "薄板",
+        "layer_vertical": "垂直薄板",
+        "cylinder_small": "小型円柱",
+        "cylinder_large": "大型円柱",
+        "cornice_small": "小型コーニス",
+        "cornice_large": "大型コーニス"
+      },
+      "finishes": {
+        "aged": "風化した",
+        "ashlar": "切石の",
+        "hewn": "荒削りの",
+        "rusticated": "ルスティカ仕上げの",
+        "rock": "原石の",
+        "tiled": "タイル張りの",
+        "aged_tiled": "風化したタイル張りの"
+      },
+      "patterns": {
+        "herringbone_bronze": "ブロンズ象嵌入りヘリンボーン模様の",
+        "herringbone_grout": "目地付きヘリンボーン模様の",
+        "weave_bronze": "ブロンズ象嵌入り編み模様の",
+        "weave_grout": "目地付き編み模様の"
+      },
+      "motifs": {
+        "guilloche": "ギヨシェ",
+        "quatrefoil": "四つ葉飾り",
+        "rosette": "ロゼット",
+        "trim": "縁飾り"
+      },
+      "metals": {
+        "bronze": "ブロンズ",
+        "silver": "銀"
+      }
     }
   },
   "tag_groups": {
     "agate": {
       "en_us": "Agate",
       "de_de": "Achat",
-      "es_es": "Ágata"
+      "es_es": "Ágata",
+      "fr_fr": "Agate",
+      "ja_jp": "メノウ"
     },
     "aged": {
       "en_us": "Aged Stone",
       "de_de": "Gealterter Stein",
-      "es_es": "Piedra envejecida"
+      "es_es": "Piedra envejecida",
+      "fr_fr": "Pierre vieillie",
+      "ja_jp": "風化した石"
     },
     "alabaster": {
       "en_us": "Alabaster",
       "de_de": "Alabaster",
-      "es_es": "Alabastro"
+      "es_es": "Alabastro",
+      "fr_fr": "Albâtre",
+      "ja_jp": "アラバスター"
     },
     "ashlar": {
       "en_us": "Ashlar",
       "de_de": "Quader",
-      "es_es": "Sillería"
+      "es_es": "Sillería",
+      "fr_fr": "Pierre de taille",
+      "ja_jp": "切石"
     },
     "block": {
       "en_us": "Full Blocks",
       "de_de": "Vollblöcke",
-      "es_es": "Bloques completos"
+      "es_es": "Bloques completos",
+      "fr_fr": "Blocs entiers",
+      "ja_jp": "フルブロック"
     },
     "blue_stone": {
       "en_us": "Blue Stone",
       "de_de": "Blauer Stein",
-      "es_es": "Piedra azul"
+      "es_es": "Piedra azul",
+      "fr_fr": "Pierre bleue",
+      "ja_jp": "青い石"
     },
     "bronze": {
       "en_us": "Bronze",
       "de_de": "Bronze",
-      "es_es": "Bronce"
+      "es_es": "Bronce",
+      "fr_fr": "Bronze",
+      "ja_jp": "ブロンズ"
     },
     "byzantine": {
       "en_us": "Byzantine",
       "de_de": "Byzantinisch",
-      "es_es": "Bizantino"
+      "es_es": "Bizantino",
+      "fr_fr": "Byzantin",
+      "ja_jp": "ビザンティン"
     },
     "column": {
       "en_us": "Columns",
       "de_de": "Säulen",
-      "es_es": "Columnas"
+      "es_es": "Columnas",
+      "fr_fr": "Colonnes",
+      "ja_jp": "柱"
     },
     "cornice": {
       "en_us": "Cornices",
       "de_de": "Gesimse",
-      "es_es": "Cornisas"
+      "es_es": "Cornisas",
+      "fr_fr": "Corniches",
+      "ja_jp": "コーニス"
     },
     "cornice_large": {
       "en_us": "Large Cornices",
       "de_de": "Große Gesimse",
-      "es_es": "Cornisas grandes"
+      "es_es": "Cornisas grandes",
+      "fr_fr": "Grandes corniches",
+      "ja_jp": "大型コーニス"
     },
     "cornice_small": {
       "en_us": "Small Cornices",
       "de_de": "Kleine Gesimse",
-      "es_es": "Cornisas pequeñas"
+      "es_es": "Cornisas pequeñas",
+      "fr_fr": "Petites corniches",
+      "ja_jp": "小型コーニス"
     },
     "cylinder": {
       "en_us": "Cylinders",
       "de_de": "Zylinder",
-      "es_es": "Cilindros"
+      "es_es": "Cilindros",
+      "fr_fr": "Cylindres",
+      "ja_jp": "円柱"
     },
     "cylinder_large": {
       "en_us": "Large Cylinders",
       "de_de": "Große Zylinder",
-      "es_es": "Cilindros grandes"
+      "es_es": "Cilindros grandes",
+      "fr_fr": "Grands cylindres",
+      "ja_jp": "大型円柱"
     },
     "cylinder_small": {
       "en_us": "Small Cylinders",
       "de_de": "Kleine Zylinder",
-      "es_es": "Cilindros pequeños"
+      "es_es": "Cilindros pequeños",
+      "fr_fr": "Petits cylindres",
+      "ja_jp": "小型円柱"
     },
     "decorative": {
       "en_us": "Decorative Blocks",
       "de_de": "Dekorative Blöcke",
-      "es_es": "Bloques decorativos"
+      "es_es": "Bloques decorativos",
+      "fr_fr": "Blocs décoratifs",
+      "ja_jp": "装飾ブロック"
     },
     "gemstone": {
       "en_us": "Gemstones",
       "de_de": "Edelsteine",
-      "es_es": "Gemas"
+      "es_es": "Gemas",
+      "fr_fr": "Pierres précieuses",
+      "ja_jp": "宝石"
     },
     "guilloche": {
       "en_us": "Guilloche",
       "de_de": "Guilloche",
-      "es_es": "Guilloche"
+      "es_es": "Guilloche",
+      "fr_fr": "Guilloché",
+      "ja_jp": "ギヨシェ"
     },
     "herringbone": {
       "en_us": "Herringbone",
       "de_de": "Fischgrät",
-      "es_es": "Espiga"
+      "es_es": "Espiga",
+      "fr_fr": "Chevrons",
+      "ja_jp": "ヘリンボーン"
     },
     "herringbone_bronze": {
       "en_us": "Bronze Herringbone",
       "de_de": "Fischgrät mit Bronze",
-      "es_es": "Espiga con bronce"
+      "es_es": "Espiga con bronce",
+      "fr_fr": "Chevrons incrustés de bronze",
+      "ja_jp": "ブロンズ象嵌入りヘリンボーン"
     },
     "herringbone_grout": {
       "en_us": "Grouted Herringbone",
       "de_de": "Verfugtes Fischgrät",
-      "es_es": "Espiga rejuntada"
+      "es_es": "Espiga rejuntada",
+      "fr_fr": "Chevrons jointoyés",
+      "ja_jp": "目地付きヘリンボーン"
     },
     "hewn": {
       "en_us": "Hewn Stone",
       "de_de": "Behauener Stein",
-      "es_es": "Piedra labrada"
+      "es_es": "Piedra labrada",
+      "fr_fr": "Pierre équarrie",
+      "ja_jp": "荒削りの石"
     },
     "honed": {
       "en_us": "Honed Stone",
       "de_de": "Geschliffener Stein",
-      "es_es": "Piedra apomazada"
+      "es_es": "Piedra apomazada",
+      "fr_fr": "Pierre adoucie",
+      "ja_jp": "つや消し研磨の石"
     },
     "horizontal": {
       "en_us": "Horizontal Shapes",
       "de_de": "Horizontale Formen",
-      "es_es": "Formas horizontales"
+      "es_es": "Formas horizontales",
+      "fr_fr": "Formes horizontales",
+      "ja_jp": "水平の形状"
     },
     "horizontal_slice": {
       "en_us": "Horizontal Slices",
       "de_de": "Horizontale Scheiben",
-      "es_es": "Cortes horizontales"
+      "es_es": "Cortes horizontales",
+      "fr_fr": "Tranches horizontales",
+      "ja_jp": "水平スライス"
     },
     "labradorite": {
       "en_us": "Labradorite",
       "de_de": "Labradorit",
-      "es_es": "Labradorita"
+      "es_es": "Labradorita",
+      "fr_fr": "Labradorite",
+      "ja_jp": "ラブラドライト"
     },
     "large": {
       "en_us": "Large Shapes",
       "de_de": "Große Formen",
-      "es_es": "Formas grandes"
+      "es_es": "Formas grandes",
+      "fr_fr": "Grandes formes",
+      "ja_jp": "大型の形状"
     },
     "layer": {
       "en_us": "Layers",
       "de_de": "Schichten",
-      "es_es": "Capas"
+      "es_es": "Capas",
+      "fr_fr": "Couches",
+      "ja_jp": "薄板"
     },
     "layer_horizontal": {
       "en_us": "Horizontal Layers",
       "de_de": "Horizontale Schichten",
-      "es_es": "Capas horizontales"
+      "es_es": "Capas horizontales",
+      "fr_fr": "Couches horizontales",
+      "ja_jp": "水平薄板"
     },
     "layer_vertical": {
       "en_us": "Vertical Layers",
       "de_de": "Vertikale Schichten",
-      "es_es": "Capas verticales"
+      "es_es": "Capas verticales",
+      "fr_fr": "Couches verticales",
+      "ja_jp": "垂直薄板"
     },
     "layers": {
       "en_us": "Layers",
       "de_de": "Schichten",
-      "es_es": "Capas"
+      "es_es": "Capas",
+      "fr_fr": "Couches",
+      "ja_jp": "薄板"
     },
     "limestone": {
       "en_us": "Limestone",
       "de_de": "Kalkstein",
-      "es_es": "Caliza"
+      "es_es": "Caliza",
+      "fr_fr": "Calcaire",
+      "ja_jp": "石灰岩"
     },
     "marble": {
       "en_us": "Marble",
       "de_de": "Marmor",
-      "es_es": "Mármol"
+      "es_es": "Mármol",
+      "fr_fr": "Marbre",
+      "ja_jp": "大理石"
     },
     "mirror": {
       "en_us": "Ganosis Stone (mirror finish)",
       "de_de": "Stein mit Ganosis (Spiegelglanz)",
-      "es_es": "Piedra Ganosis (acabado espejo)"
+      "es_es": "Piedra Ganosis (acabado espejo)",
+      "fr_fr": "Pierre à finition ganosis (effet miroir)",
+      "ja_jp": "ガノーシス仕上げの石（鏡面仕上げ）"
     },
     "molding": {
       "en_us": "Mouldings",
       "de_de": "Zierleisten",
-      "es_es": "Molduras"
+      "es_es": "Molduras",
+      "fr_fr": "Moulures",
+      "ja_jp": "繰形"
     },
     "moulding": {
       "en_us": "Mouldings",
       "de_de": "Zierleisten",
-      "es_es": "Molduras"
+      "es_es": "Molduras",
+      "fr_fr": "Moulures",
+      "ja_jp": "繰形"
     },
     "onyx": {
       "en_us": "Onyx",
       "de_de": "Onyx",
-      "es_es": "Ónice"
+      "es_es": "Ónice",
+      "fr_fr": "Onyx",
+      "ja_jp": "オニキス"
     },
     "opal": {
       "en_us": "Opal",
       "de_de": "Opal",
-      "es_es": "Ópalo"
+      "es_es": "Ópalo",
+      "fr_fr": "Opale",
+      "ja_jp": "オパール"
     },
     "polished": {
       "en_us": "Polished Stone",
       "de_de": "Polierter Stein",
-      "es_es": "Piedra pulida"
+      "es_es": "Piedra pulida",
+      "fr_fr": "Pierre polie",
+      "ja_jp": "磨かれた石"
     },
     "post": {
       "en_us": "Posts",
       "de_de": "Pfosten",
-      "es_es": "Postes"
+      "es_es": "Postes",
+      "fr_fr": "Poteaux",
+      "ja_jp": "支柱"
     },
     "quartzite": {
       "en_us": "Quartzite",
       "de_de": "Quarzit",
-      "es_es": "Cuarcita"
+      "es_es": "Cuarcita",
+      "fr_fr": "Quartzite",
+      "ja_jp": "珪岩"
     },
     "quatrefoil": {
       "en_us": "Quatrefoil",
       "de_de": "Vierpass",
-      "es_es": "Cuatrifolio"
+      "es_es": "Cuatrifolio",
+      "fr_fr": "Quadrilobe",
+      "ja_jp": "四つ葉飾り"
     },
     "rock": {
       "en_us": "Rock",
       "de_de": "Fels",
-      "es_es": "Roca"
+      "es_es": "Roca",
+      "fr_fr": "Pierre brute",
+      "ja_jp": "原石"
     },
     "rose": {
       "en_us": "Rosette",
       "de_de": "Rosette",
-      "es_es": "Rosetón"
+      "es_es": "Rosetón",
+      "fr_fr": "Rosace",
+      "ja_jp": "ロゼット"
     },
     "rosette": {
       "en_us": "Rosette",
       "de_de": "Rosette",
-      "es_es": "Rosetón"
+      "es_es": "Rosetón",
+      "fr_fr": "Rosace",
+      "ja_jp": "ロゼット"
     },
     "rusticated": {
       "en_us": "Rusticated Stone",
       "de_de": "Bossierter Stein",
-      "es_es": "Piedra rusticada"
+      "es_es": "Piedra rusticada",
+      "fr_fr": "Pierre à bossages",
+      "ja_jp": "ルスティカ仕上げの石"
     },
     "sandstone": {
       "en_us": "Sandstone",
       "de_de": "Sandstein",
-      "es_es": "Arenisca"
+      "es_es": "Arenisca",
+      "fr_fr": "Grès",
+      "ja_jp": "砂岩"
     },
     "silver": {
       "en_us": "Silver",
       "de_de": "Silber",
-      "es_es": "Plata"
+      "es_es": "Plata",
+      "fr_fr": "Argent",
+      "ja_jp": "銀"
     },
     "slab": {
       "en_us": "Slabs",
       "de_de": "Stufen",
-      "es_es": "Losas"
+      "es_es": "Losas",
+      "fr_fr": "Dalles",
+      "ja_jp": "ハーフブロック"
     },
     "slabs": {
       "en_us": "Slabs",
       "de_de": "Stufen",
-      "es_es": "Losas"
+      "es_es": "Losas",
+      "fr_fr": "Dalles",
+      "ja_jp": "ハーフブロック"
     },
     "slice": {
       "en_us": "Slices",
       "de_de": "Scheiben",
-      "es_es": "Cortes"
+      "es_es": "Cortes",
+      "fr_fr": "Tranches",
+      "ja_jp": "スライス"
     },
     "slice_horizontal": {
       "en_us": "Horizontal Slices",
       "de_de": "Horizontale Scheiben",
-      "es_es": "Cortes horizontales"
+      "es_es": "Cortes horizontales",
+      "fr_fr": "Tranches horizontales",
+      "ja_jp": "水平スライス"
     },
     "slice_vertical": {
       "en_us": "Vertical Slices",
       "de_de": "Vertikale Scheiben",
-      "es_es": "Cortes verticales"
+      "es_es": "Cortes verticales",
+      "fr_fr": "Tranches verticales",
+      "ja_jp": "垂直スライス"
     },
     "slices": {
       "en_us": "Slices",
       "de_de": "Scheiben",
-      "es_es": "Cortes"
+      "es_es": "Cortes",
+      "fr_fr": "Tranches",
+      "ja_jp": "スライス"
     },
     "small": {
       "en_us": "Small Shapes",
       "de_de": "Kleine Formen",
-      "es_es": "Formas pequeñas"
+      "es_es": "Formas pequeñas",
+      "fr_fr": "Petites formes",
+      "ja_jp": "小型の形状"
     },
     "sodalite": {
       "en_us": "Sodalite",
       "de_de": "Sodalith",
-      "es_es": "Sodalita"
+      "es_es": "Sodalita",
+      "fr_fr": "Sodalite",
+      "ja_jp": "ソーダライト"
     },
     "stairs": {
       "en_us": "Stairs",
       "de_de": "Treppen",
-      "es_es": "Escaleras"
+      "es_es": "Escaleras",
+      "fr_fr": "Escaliers",
+      "ja_jp": "階段"
     },
     "stone": {
       "en_us": "Stone",
       "de_de": "Stein",
-      "es_es": "Piedra"
+      "es_es": "Piedra",
+      "fr_fr": "Pierre",
+      "ja_jp": "石"
     },
     "structural": {
       "en_us": "Structural Blocks",
       "de_de": "Strukturblöcke",
-      "es_es": "Bloques estructurales"
+      "es_es": "Bloques estructurales",
+      "fr_fr": "Blocs de structure",
+      "ja_jp": "構造ブロック"
     },
     "themelios_blocks": {
       "en_us": "Themelios Blocks",
       "de_de": "Themelios-Blöcke",
-      "es_es": "Bloques de Themelios"
+      "es_es": "Bloques de Themelios",
+      "fr_fr": "Blocs de Themelios",
+      "ja_jp": "Themeliosのブロック"
     },
     "travertine": {
       "en_us": "Travertine",
       "de_de": "Travertin",
-      "es_es": "Travertino"
+      "es_es": "Travertino",
+      "fr_fr": "Travertin",
+      "ja_jp": "トラバーチン"
     },
     "trim": {
       "en_us": "Trim",
       "de_de": "Leisten",
-      "es_es": "Molduras"
+      "es_es": "Molduras",
+      "fr_fr": "Bordures",
+      "ja_jp": "縁飾り"
     },
     "vertical": {
       "en_us": "Vertical Shapes",
       "de_de": "Vertikale Formen",
-      "es_es": "Formas verticales"
+      "es_es": "Formas verticales",
+      "fr_fr": "Formes verticales",
+      "ja_jp": "垂直の形状"
     },
     "vertical_slice": {
       "en_us": "Vertical Slices",
       "de_de": "Vertikale Scheiben",
-      "es_es": "Cortes verticales"
+      "es_es": "Cortes verticales",
+      "fr_fr": "Tranches verticales",
+      "ja_jp": "垂直スライス"
     },
     "wall": {
       "en_us": "Walls",
       "de_de": "Mauern",
-      "es_es": "Muros"
+      "es_es": "Muros",
+      "fr_fr": "Murets",
+      "ja_jp": "塀"
     },
     "walls": {
       "en_us": "Walls",
       "de_de": "Mauern",
-      "es_es": "Muros"
+      "es_es": "Muros",
+      "fr_fr": "Murets",
+      "ja_jp": "塀"
     },
     "weave": {
       "en_us": "Weave",
       "de_de": "Geflecht",
-      "es_es": "Tejido"
+      "es_es": "Tejido",
+      "fr_fr": "Motif tressé",
+      "ja_jp": "編み模様"
     },
     "weave_bronze": {
       "en_us": "Bronze Weave",
       "de_de": "Geflecht mit Bronze",
-      "es_es": "Tejido con bronce"
+      "es_es": "Tejido con bronce",
+      "fr_fr": "Motif tressé incrusté de bronze",
+      "ja_jp": "ブロンズ象嵌入り編み模様"
     },
     "weave_grout": {
       "en_us": "Grouted Weave",
       "de_de": "Verfugtes Geflecht",
-      "es_es": "Tejido rejuntado"
+      "es_es": "Tejido rejuntado",
+      "fr_fr": "Motif tressé jointoyé",
+      "ja_jp": "目地付き編み模様"
     }
   }
 }

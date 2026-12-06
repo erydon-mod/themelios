@@ -289,7 +289,7 @@ def apply_source(repo: Path, entries: list[Entry]) -> dict[str, int]:
     changed_keys = 0
     changed_values = 0
     localized_keys = 0
-    for language in ("en_us", "de_de", "es_es"):
+    for language in ("en_us", "de_de", "es_es", "fr_fr", "ja_jp"):
         path = repo / f"src/main/resources/assets/themelios/lang/{language}.json"
         keys, values, seen = update_language(
             path, language, entries, require_complete=True)
@@ -328,7 +328,7 @@ def audit_source(repo: Path, entries: list[Entry]) -> dict[str, object]:
     language_keys = 0
     stale_language_keys = 0
     language_coverage: dict[str, int] = {}
-    for language in ("en_us", "de_de", "es_es"):
+    for language in ("en_us", "de_de", "es_es", "fr_fr", "ja_jp"):
         path = repo / f"src/main/resources/assets/themelios/lang/{language}.json"
         data = json.loads(path.read_text(encoding="utf-8-sig"))
         coverage = 0

@@ -29,7 +29,7 @@ final class LanguageCoverageTest {
                 .map(path -> "block.themelios." + path).collect(Collectors.toSet());
         assertEquals(2940, expected.size());
         Set<String> englishKeys = null;
-        for (String language : List.of("en_us", "de_de", "es_es")) {
+        for (String language : List.of("en_us", "de_de", "es_es", "fr_fr", "ja_jp")) {
             Path path = Path.of("src/main/resources/assets/themelios/lang", language + ".json");
             Set<String> keys = JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8))
                     .getAsJsonObject().keySet();
@@ -56,7 +56,7 @@ final class LanguageCoverageTest {
             }
         }
         assertEquals(131, expected.size());
-        for (String language : List.of("en_us", "de_de", "es_es")) {
+        for (String language : List.of("en_us", "de_de", "es_es", "fr_fr", "ja_jp")) {
             Path path = Path.of("src/main/resources/assets/themelios/lang", language + ".json");
             Set<String> keys = JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8))
                     .getAsJsonObject().keySet();

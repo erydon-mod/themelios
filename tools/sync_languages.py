@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Complete canonical catalogue translations and verify all three language files.
+"""Complete canonical catalogue translations and verify all five language files.
 
 Existing translations are retained. New block names use the shared terminology in
 config/language-terms.json; registry aliases remain search terms, never duplicate
@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LANGUAGES = ("en_us", "de_de", "es_es")
+LANGUAGES = ("en_us", "de_de", "es_es", "fr_fr", "ja_jp")
 TAG_NAMESPACES = ("themelios", "material", "color", "style")
 PREFIX = "block.themelios."
 FORMS = (
@@ -25,12 +25,25 @@ FORMS = (
 PLACEHOLDER = re.compile(r"%(?:\d+\$)?[sdif]")
 
 
+def unique_object(pairs: list[tuple[str, object]]) -> dict:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate translation/configuration key: " + key)
+        result[key] = value
+    return result
+
+
 def read(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_object)
+
+
+def french_material(material: str) -> str:
+    return ("d’" if material[0].lower() in "aeiouy" else "de ") + material
 
 
 def localized_name(path: str, language: str, terms: dict) -> str:
-    if language not in ("de_de", "es_es"):
+    if language not in LANGUAGES[1:]:
         raise ValueError("Unsupported generated language: " + language)
     form = next((form for form in FORMS if path.endswith("_" + form)), None)
     if form is None:
@@ -43,26 +56,37 @@ def localized_name(path: str, language: str, terms: dict) -> str:
         components = stones.split("_")
         if len(components) != 2 or any(stone not in materials for stone in components):
             raise ValueError("Unclassified weave materials: " + path)
-        material = f" {local['and']} ".join(materials[stone] for stone in components)
+        material = (local["and"] if language == "ja_jp" else f" {local['and']} ").join(materials[stone] for stone in components)
+        french_materials = " et ".join(french_material(materials[stone]) for stone in components)
         descriptor = local["patterns"].get("weave_" + finish)
     else:
         material_id, separator, descriptor_id = family.partition("_")
         if material_id not in materials:
             raise ValueError("Unclassified material: " + path)
         material = materials[material_id]
+        french_materials = french_material(material)
         if not separator:
             descriptor = ""
         elif descriptor_id in local["finishes"]:
-            descriptor = local["finishes"][descriptor_id]
+            finishes = local["feminine_finishes"] if form in local.get("feminine_forms", ()) else local["finishes"]
+            descriptor = finishes[descriptor_id]
         elif descriptor_id in local["patterns"]:
             descriptor = local["patterns"][descriptor_id]
         else:
             motif, separator, metal = descriptor_id.rpartition("_")
             if not separator or motif not in local["motifs"] or metal not in local["metals"] or form != "block":
                 raise ValueError("Unclassified block finish: " + path)
+            if language == "fr_fr":
+                return f"Bloc {french_materials} à incrustation de {local['motifs'][motif]} en {local['metals'][metal]}"
+            if language == "ja_jp":
+                return f"{material}の{local['metals'][metal]}製{local['motifs'][motif]}象嵌ブロック"
             return " ".join((material, local["metals"][metal], local["motifs"][motif], local["inlay"]))
     if descriptor is None:
         raise ValueError("Unclassified weave finish: " + path)
+    if language == "fr_fr":
+        return " ".join(word for word in (local["forms"][form], french_materials, descriptor) if word)
+    if language == "ja_jp":
+        return material + "の" + descriptor + local["forms"][form]
     return " ".join(word for word in (material, descriptor, local["forms"][form]) if word)
 
 
@@ -99,7 +123,9 @@ def localized_tag_name(name: str, language: str, terms: dict) -> str:
     if name.endswith("_weave") and name.removesuffix("_weave") in terms["materials"]:
         material = terms["materials"][name.removesuffix("_weave")]
         weave = terms["tag_groups"]["weave"][language]
-        return material + " " + weave
+        if language == "fr_fr":
+            return weave + " en " + material
+        return material + ("の" if language == "ja_jp" else " ") + weave
     try:
         return terms["tag_groups"][name][language]
     except KeyError as error:
@@ -176,7 +202,7 @@ def synchronise(root: Path = ROOT, *, check: bool = False) -> dict:
         if updated != current:
             if check:
                 raise ValueError("Missing catalogue translations in " + language)
-            path.write_text(json.dumps(updated, ensure_ascii=False, indent=4 if language == "en_us" else 2) + "\n", encoding="utf-8")
+            path.write_text(json.dumps(updated, ensure_ascii=False, indent=4 if language == "en_us" else 2) + "\n", encoding="utf-8", newline="\n")
     return validate_languages(root)
 
 

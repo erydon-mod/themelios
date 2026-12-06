@@ -37,6 +37,9 @@ bash ./gradlew --no-daemon check
 bash ./gradlew --no-daemon runGameTest
 ```
 
+The catalogue, search terms and help text support English, German, Spanish,
+French and Japanese.
+
 `check` verifies the catalogue, translations, loot resources, ID aliases,
 inventory previews and texture packaging. Plain and patterned previews match
 their native connected-texture artwork; composed metal-inlay previews retain
@@ -54,4 +57,4 @@ bash ./gradlew --no-daemon remapJar
 ```
 
 The output is
-`build/libs/themelios-fabric-mc1.21.1-compat2-1.6.0.jar`.
+`build/libs/themelios-fabric-mc1.21.1-compat2-1.6.1.jar`.
