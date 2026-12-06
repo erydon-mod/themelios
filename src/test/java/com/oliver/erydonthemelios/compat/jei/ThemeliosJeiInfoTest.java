@@ -38,7 +38,7 @@ final class ThemeliosJeiInfoTest {
         Set<String> expected = Arrays.stream(ThemeliosJeiInfo.values())
                 .map(ThemeliosJeiInfo::translationKey).collect(Collectors.toSet());
         assertEquals(8, expected.size());
-        for (String locale : List.of("en_us", "de_de", "es_es")) {
+        for (String locale : List.of("en_us", "de_de", "es_es", "fr_fr", "ja_jp")) {
             JsonObject language = JsonParser.parseString(Files.readString(
                     Path.of("src/main/resources/assets/themelios/lang", locale + ".json"))).getAsJsonObject();
             assertEquals(expected, language.keySet().stream()

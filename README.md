@@ -5,7 +5,7 @@
 ERYDON Themelios provides ERYDON's compact catalogue of basic architectural shapes
 for Minecraft 1.20.1.
 
-Version 1.6.0 uses native 16x textures. The unified ERYDON Collection 32x and
+Version 1.6.1 uses native 16x textures. The unified ERYDON Collection 32x and
 64x resource packs support ERYDON Themelios, ERYDON, and Daedalon together.
 Connected textures are rendered by the built-in Synapheia engine; Continuity
 is neither required nor bundled.
@@ -37,6 +37,9 @@ bash ./gradlew --no-daemon check
 bash ./gradlew --no-daemon runGameTest
 ```
 
+The catalogue, search terms and help text support English, German, Spanish,
+French and Japanese.
+
 `check` verifies the catalogue, translations, loot resources, ID aliases,
 inventory previews and texture packaging. Plain and patterned previews match
 their native connected-texture artwork; composed metal-inlay previews retain
@@ -54,4 +57,4 @@ bash ./gradlew --no-daemon remapJar
 ```
 
 The output is
-`build/libs/themelios-fabric-mc1.20.1-compat2-1.6.0.jar`.
+`build/libs/themelios-fabric-mc1.20.1-compat2-1.6.1.jar`.

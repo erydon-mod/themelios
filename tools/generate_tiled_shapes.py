@@ -95,7 +95,7 @@ def resources():
                 display = languages["en_us"][PREFIX + base_id]
                 label = f"{terms['materials'][material]}{' Aged' if aged else ''}"
                 languages["en_us"][key] = display.replace(label, label + " Tiled", 1)
-                for language in ("de_de", "es_es"):
+                for language in LANGUAGES[1:]:
                     languages[language][key] = localized_name(tiled_id, language, terms)
 
             finish = "aged" if aged else "polished"
@@ -112,6 +112,8 @@ def resources():
         "en_us": "tiled|tile|tiles|grout|joints",
         "de_de": "gefliest|fliese|fliesen|fuge|fugen",
         "es_es": "embaldosado|baldosa|baldosas|junta|pavimento",
+        "fr_fr": "carrelé|carreau|carreaux|carrelage|joints",
+        "ja_jp": "タイル張り|タイル|目地",
     }
     for language, values in languages.items():
         values["search.themelios.tiled"] = search[language]

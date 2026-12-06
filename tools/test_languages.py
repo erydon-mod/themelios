@@ -13,10 +13,11 @@ class LanguageCoverageTest(unittest.TestCase):
     def setUpClass(cls):
         cls.terms = languages.read(languages.ROOT / "config/language-terms.json")
 
-    def test_all_registered_names_and_live_search_groups_have_three_languages(self):
+    def test_all_registered_names_and_live_search_groups_have_five_languages(self):
         report = languages.synchronise(check=True)
         self.assertEqual(3588, report["registered_blocks"])
         self.assertEqual(3802, report["language_keys"])
+        self.assertEqual(["en_us", "de_de", "es_es", "fr_fr", "ja_jp"], report["languages"])
         self.assertEqual(24, report["search_groups"])
         self.assertEqual(132, report["exported_item_tags"])
 
@@ -51,7 +52,7 @@ class LanguageCoverageTest(unittest.TestCase):
     def test_every_current_canonical_id_is_classified_without_english_fallback(self):
         assets = languages.ROOT / "src/main/resources/assets/themelios/blockstates"
         for path in assets.glob("*.json"):
-            for language in ("de_de", "es_es"):
+            for language in languages.LANGUAGES[1:]:
                 self.assertTrue(languages.localized_name(path.stem, language, self.terms))
 
     def test_every_owned_item_tag_has_explicit_or_material_derived_labels(self):
@@ -71,6 +72,26 @@ class LanguageCoverageTest(unittest.TestCase):
         del documents["de_de"]["tag.item.themelios.aganite"]
         with self.assertRaises(ValueError):
             languages.validate_documents(documents, {"aganite_block"}, set(), set(), {"tag.item.themelios.aganite"})
+
+    def test_french_inflection_and_japanese_order_cover_shapes_weaves_and_inlays(self):
+        expected = {
+            ("fr_fr", "aganite_aged_block"): "Bloc d’Aganite vieilli",
+            ("fr_fr", "aganite_aged_slab"): "Dalle d’Aganite vieillie",
+            ("fr_fr", "borealis_rock_cornice_small"): "Petite corniche de Borealis brute",
+            ("fr_fr", "calacattum_portorium_weave_grout_block"): "Bloc de Calacattum et de Portorium à motif tressé jointoyé",
+            ("fr_fr", "aganite_guilloche_silver_block"): "Bloc d’Aganite à incrustation de guilloché en argent",
+            ("ja_jp", "aganite_aged_slab"): "Aganiteの風化したハーフブロック",
+            ("ja_jp", "calacattum_portorium_weave_grout_block"): "CalacattumとPortoriumの目地付き編み模様のブロック",
+            ("ja_jp", "aganite_guilloche_silver_block"): "Aganiteの銀製ギヨシェ象嵌ブロック",
+        }
+        for (language, path), name in expected.items():
+            self.assertEqual(name, languages.localized_name(path, language, self.terms))
+        self.assertEqual("Motif tressé en Calacattum", languages.localized_tag_name("calacattum_weave", "fr_fr", self.terms))
+        self.assertEqual("Calacattumの編み模様", languages.localized_tag_name("calacattum_weave", "ja_jp", self.terms))
+
+    def test_duplicate_keys_are_rejected_instead_of_silently_overwriting(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            languages.unique_object([("example", "one"), ("example", "two")])
 
     def test_missing_names_search_keys_and_corrupt_text_fail_validation(self):
         english = {"block.themelios.aganite_block": "Aganite Block", "search.themelios.ashlar": "masonry"}

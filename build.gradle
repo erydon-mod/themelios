@@ -225,6 +225,18 @@ tasks.register('verifyCollectionPackProfiles', JavaExec) {
 }
 tasks.named('check') { dependsOn tasks.named('verifyCollectionPackProfiles') }
 
+tasks.register('verifyClientSettingsStyle', Exec) {
+    group = 'verification'
+    description = 'Checks standalone settings artwork, font fallbacks and the packaged font licence.'
+    workingDir projectDir
+    inputs.files('tools/tests/test_client_settings_style.py', 'config/client-settings-style-assets.json',
+            'THIRD_PARTY_NOTICES.md', 'gradle.properties')
+    inputs.files(fileTree('src/main/resources/assets/themelios/textures/gui'),
+            fileTree('src/main/resources/assets/themelios/font'))
+    commandLine 'python', '-B', '-m', 'unittest', 'discover', '-s', 'tools/tests', '-p', 'test_client_settings_style.py'
+}
+tasks.named('check') { dependsOn tasks.named('verifyClientSettingsStyle') }
+
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
 }
