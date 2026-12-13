@@ -1,5 +1,6 @@
 package com.oliver.erydonthemelios.mixin;
 
+import com.oliver.erydonthemelios.compat.ReiTagCompatibility;
 import net.fabricmc.loader.api.FabricLoader;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
@@ -12,6 +13,9 @@ import java.util.Set;
 public final class ThemeliosMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.endsWith(".ReiTagNodesMixin")) {
+            return ReiTagCompatibility.isOwner();
+        }
         if (mixinClassName.contains(".compat.continuity.")) {
             return FabricLoader.getInstance().isModLoaded("continuity");
         }
