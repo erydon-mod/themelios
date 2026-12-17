@@ -5,7 +5,7 @@
 ERYDON Themelios provides ERYDON's compact catalogue of basic architectural shapes
 for Minecraft 1.21.1.
 
-Version 1.7.0 uses native 16x textures. The unified ERYDON Collection 32x and
+Version 1.7.1 uses native 16x textures. The unified ERYDON Collection 32x and
 64x resource packs support ERYDON Themelios, ERYDON, and Daedalon together.
 Connected textures are rendered by the built-in Synapheia engine; Continuity
 is neither required nor bundled.
@@ -16,9 +16,15 @@ needed to load older block and item names.
 Sodium and Iris are optional. Sodium 0.6 supports connected textures directly
 and does not need Indium.
 
-Version 1.7.0 brings the 648 Tiled blocks from Themelios for Minecraft 1.20.1
+Version 1.7.0 introduced the 648 Tiled blocks from Themelios for Minecraft 1.20.1
 to this target. Search for `tile` or `grout` to find the 12 shapes in 27 stones,
 each in standard and aged finishes. Older 1.21.1 versions lack these blocks.
+
+**Changed in 1.7.1**
+
+Mod Menu now shows the full ERYDON Themelios logo. Open the settings to see
+the animated plaque. If there is too little room or the artwork is missing,
+the header shows the mod name as text.
 
 This repository is source-available under Oliver's restricted licence. It is
 not open-source software; see `LICENSE`. Source build-tool licences and
@@ -62,4 +68,4 @@ bash ./gradlew --no-daemon remapJar
 ```
 
 The output is
-`build/libs/themelios-fabric-mc1.21.1-compat2-1.7.0.jar`.
+`build/libs/themelios-fabric-mc1.21.1-compat2-1.7.1.jar`.

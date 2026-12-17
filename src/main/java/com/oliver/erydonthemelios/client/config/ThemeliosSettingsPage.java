@@ -19,6 +19,7 @@ abstract class ThemeliosSettingsPage extends Screen {
     private int scroll;
     private ThemeliosConfigLayout.ScrollBar scrollBar;
     private boolean draggingScroll;
+    private boolean logoAvailable;
 
     ThemeliosSettingsPage(Screen parent, Text title) {
         super(title);
@@ -27,6 +28,7 @@ abstract class ThemeliosSettingsPage extends Screen {
 
     @Override protected final void init() {
         panel = ThemeliosConfigLayout.frame(width, height);
+        logoAvailable = PortoriumLogo.available(client.getResourceManager());
         paragraphs.clear();
         controls.clear();
         cursor = 0;
@@ -107,7 +109,7 @@ abstract class ThemeliosSettingsPage extends Screen {
     }
 
     @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        ThemeliosConfigUi.drawPage(context, width, height, panel, title);
+        ThemeliosConfigUi.drawPage(context, width, height, panel, title, logoAvailable);
         context.enableScissor(panel.contentLeft(), panel.contentTop(),
                 panel.contentLeft() + panel.contentWidth(), panel.contentBottom());
         int lineHeight = ThemeliosConfigUi.lineHeight(textRenderer);
