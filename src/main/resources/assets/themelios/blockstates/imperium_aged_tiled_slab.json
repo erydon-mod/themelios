@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/imperium_aged/erydon/block/slab/imperium_slab_aged"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/imperium_aged/erydon/block/slab/imperium_slab_top_aged"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/imperium_aged/erydon/block/block/imperium_block_aged"
+    }
+  }
+}

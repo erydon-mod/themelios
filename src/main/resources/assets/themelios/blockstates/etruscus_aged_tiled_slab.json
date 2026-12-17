@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/etruscus_aged/erydon/block/slab/etruscus_slab_aged"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/etruscus_aged/erydon/block/slab/etruscus_slab_top_aged"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/etruscus_aged/erydon/block/block/etruscus_block_aged"
+    }
+  }
+}

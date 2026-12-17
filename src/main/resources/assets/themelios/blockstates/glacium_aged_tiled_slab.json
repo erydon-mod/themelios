@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/glacium_aged/erydon/block/slab/glacium_slab_aged"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/glacium_aged/erydon/block/slab/glacium_slab_top_aged"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/glacium_aged/erydon/block/block/glacium_block_aged"
+    }
+  }
+}

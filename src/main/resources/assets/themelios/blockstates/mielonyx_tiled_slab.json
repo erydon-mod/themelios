@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/mielonyx/erydon/block/slab/mielonyx_slab"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/mielonyx/erydon/block/slab/mielonyx_slab_top"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/mielonyx/erydon/block/block/mielonyx_block"
+    }
+  }
+}

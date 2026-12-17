@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/aterzon/erydon/block/slab/aterzon_slab"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/aterzon/erydon/block/slab/aterzon_slab_top"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/aterzon/erydon/block/block/aterzon_block"
+    }
+  }
+}

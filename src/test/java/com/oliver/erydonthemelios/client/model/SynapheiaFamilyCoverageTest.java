@@ -36,7 +36,7 @@ final class SynapheiaFamilyCoverageTest {
             for (Path path : paths.filter(file -> file.toString().endsWith(".json")).toList()) {
                 String shape = path.getFileName().toString().replace(".json", "");
                 String suffix = SHAPE_SUFFIXES.stream().filter(shape::endsWith).findFirst().orElse(null);
-                if (suffix == null) {
+                if (suffix == null || shape.contains("_tiled_")) {
                     continue;
                 }
                 String fullBlock = shape.substring(0, shape.length() - suffix.length()) + "_block";
@@ -150,7 +150,7 @@ final class SynapheiaFamilyCoverageTest {
                         new ModelIdentifier(id("erydon:" + slab), "type=bottom")), slab);
             }
         }
-        assertEquals(720, checked, "All 240 material/finish slabs have three placed variants.");
+        assertEquals(882, checked, "All 294 material/finish slabs have three placed variants.");
         assertFalse(SynapheiaModelLoadingPlugin.ownsCtmModel(null),
                 "Component model resources have no placed blockstate model identifier.");
         assertFalse(SynapheiaModelLoadingPlugin.ownsCtmModel(

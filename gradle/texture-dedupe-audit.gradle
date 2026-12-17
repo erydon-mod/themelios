@@ -1,8 +1,8 @@
 def textureAuditPython = providers.gradleProperty('textureDedupePython')
         .getOrElse('python')
 def textureAuditTool = file('tools/texture_dedupe.py')
-def expectedTextureAliases = 13_204
-def expectedTextureBlobs = 111
+def expectedTextureAliases = project.nativeTextureAliasCount
+def expectedTextureBlobs = project.nativeTextureBlobCount
 def minimumTextureSavings = 4_500_000L
 
 def sha256Bytes = { byte[] bytes ->

@@ -77,7 +77,7 @@ final class CorniceGeometryTest {
     }
 
     @Test
-    void allNormalAndAgedLargeCornicesKeepTheSharedParentAndUvLockedFacings() throws Exception {
+    void allLargeCornicesKeepTheSharedParentAndUvLockedFacings() throws Exception {
         int checked = 0;
         try (var paths = Files.list(ASSETS.resolve("themelios/blockstates"))) {
             for (Path path : paths.filter(file -> file.toString().endsWith("_cornice_large.json")).toList()) {
@@ -96,7 +96,7 @@ final class CorniceGeometryTest {
                 checked++;
             }
         }
-        assertEquals(54, checked);
+        assertEquals(108, checked);
     }
 
     private static JsonObject read(Path path) throws Exception {

@@ -16,11 +16,11 @@ class LanguageCoverageTest(unittest.TestCase):
 
     def test_all_registered_names_and_live_search_groups_have_five_languages(self):
         report = languages.synchronise(check=True)
-        self.assertEqual(2940, report["registered_blocks"])
-        self.assertEqual(3172, report["language_keys"])
+        self.assertEqual(3588, report["registered_blocks"])
+        self.assertEqual(3822, report["language_keys"])
         self.assertEqual(["en_us", "de_de", "es_es", "fr_fr", "ja_jp"], report["languages"])
-        self.assertEqual(23, report["search_groups"])
-        self.assertEqual(131, report["exported_item_tags"])
+        self.assertEqual(24, report["search_groups"])
+        self.assertEqual(132, report["exported_item_tags"])
 
     def test_placement_help_covers_every_shape_in_each_language(self):
         source = languages.ROOT / "src/main/java/com/oliver/erydonthemelios/item/ThemeliosBlockItem.java"
@@ -71,7 +71,7 @@ class LanguageCoverageTest(unittest.TestCase):
 
     def test_every_owned_item_tag_has_explicit_or_material_derived_labels(self):
         keys = languages.item_tag_keys(languages.ROOT)
-        self.assertEqual(131, len(keys))
+        self.assertEqual(132, len(keys))
         self.assertFalse(any(key.startswith(("tag.item.minecraft.", "tag.item.c.")) for key in keys))
         for name in keys.values():
             for language in languages.LANGUAGES:

@@ -4,6 +4,7 @@ import com.oliver.erydonthemelios.ErydonThemelios;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
 import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin;
+import net.minecraft.client.render.model.BakedModel;
 import net.minecraft.client.util.ModelIdentifier;
 import net.minecraft.resource.ResourceManager;
 import net.minecraft.util.Identifier;
@@ -61,19 +62,21 @@ public final class SynapheiaModelLoadingPlugin
         pluginContext.modifyModelAfterBake().register(CTM_PHASE, (model, context) -> {
             model = CylinderCapGeometry.repair(context.resourceId() != null
                     ? context.resourceId() : context.topLevelId() == null ? null : context.topLevelId().id(), model);
-            ModelIdentifier modelId = context.topLevelId();
-            if (model == null || modelId == null || "inventory".equals(modelId.getVariant())) {
-                return model;
-            }
-            Identifier blockId = modelId.id();
-            if (!ownsCtmModel(modelId)) {
-                return model;
-            }
-            if (snapshot.rulesFor(blockId).isEmpty()) {
-                return model;
-            }
-            return new SynapheiaRepeatBakedModel(model, modelId, blockId, snapshot);
+            return wrapModel(context.topLevelId(), model, snapshot);
         });
+    }
+
+    static BakedModel wrapModel(ModelIdentifier modelId, BakedModel model, SynapheiaService.Snapshot snapshot) {
+        if (model == null || modelId == null || !ErydonThemelios.MOD_ID.equals(modelId.id().getNamespace())) {
+            return model;
+        }
+        Identifier blockId = modelId.id();
+        if ("inventory".equals(modelId.getVariant())) {
+            var groutRule = snapshot.groutRuleFor(blockId);
+            return groutRule == null ? model : new SynapheiaGroutPreviewModel(model, groutRule);
+        }
+        return snapshot.rulesFor(blockId).isEmpty() ? model
+                : new SynapheiaRepeatBakedModel(model, modelId, blockId, snapshot);
     }
 
     private static Map<String, Object> fields(Object... entries) {

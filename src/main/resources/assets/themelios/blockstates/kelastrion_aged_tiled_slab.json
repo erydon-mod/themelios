@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/kelastrion_aged/erydon/block/slab/kelastrion_slab_aged"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/kelastrion_aged/erydon/block/slab/kelastrion_slab_top_aged"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/kelastrion_aged/erydon/block/block/kelastrion_block_aged"
+    }
+  }
+}

@@ -18,7 +18,7 @@ import java.util.function.Function;
 /** Shared, lazily indexed search vocabulary for optional item browsers and Axiom. */
 public final class IdAliasSearchVocabulary {
     private static final List<String> NONSTANDARD_FINISHES = List.of(
-            "_aged_", "_ashlar_", "_hewn_", "_rusticated_", "_rock_", "_herringbone_", "_weave_",
+            "_aged_", "_ashlar_", "_hewn_", "_rusticated_", "_rock_", "_tiled_", "_herringbone_", "_weave_",
             "_trim_", "_guilloche_", "_quatrefoil_", "_rosette_");
 
     private IdAliasSearchVocabulary() {
@@ -55,6 +55,7 @@ public final class IdAliasSearchVocabulary {
         if (path.contains("_ashlar_")) terms.addAll(groups.get(AliasGroup.ASHLAR));
         if (path.contains("_rusticated_")) terms.addAll(groups.get(AliasGroup.RUSTICATED));
         if (path.contains("_hewn_")) terms.addAll(groups.get(AliasGroup.HEWN));
+        if (path.contains("_tiled_")) terms.addAll(groups.get(AliasGroup.TILED));
         if (path.contains("_weave_")) terms.addAll(groups.get(AliasGroup.WEAVE));
         if (path.contains("_herringbone_")) terms.addAll(groups.get(AliasGroup.PATTERNED));
         if (path.contains("_grout_")) terms.addAll(groups.get(AliasGroup.GROUTED));
@@ -120,6 +121,7 @@ public final class IdAliasSearchVocabulary {
         ASHLAR("ashlar", "masonry", "cut stone"),
         RUSTICATED("rusticated", "rustic stone"),
         HEWN("hewn", "rough cut stone"),
+        TILED("tiled", "tiled", "tile", "tiles", "grout", "joints"),
         WEAVE("weave", "woven", "patterned"),
         PATTERNED("patterned", "patterned"),
         GROUTED("grouted", "grouted"),

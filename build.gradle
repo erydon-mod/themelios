@@ -36,6 +36,9 @@ if (familyCompatibilityGeneration < 1) {
 }
 base { archivesName = "${archives_base_name}-compat${familyCompatibilityGeneration}" }
 
+// Resource staging and the optional JAR comparison must validate the same catalogue.
+ext.nativeTextureAliasCount = 13_228
+ext.nativeTextureBlobCount = 117
 def textureDedupeEnabled = providers.gradleProperty('textureDedupe')
         .map { it.toBoolean() }
         .getOrElse(true)
@@ -278,10 +281,11 @@ tasks.named('processResources') {
                     '--report-out', new File(reportDir, 'validate.json')
         }.assertNormalExitValue()
         def applied = new groovy.json.JsonSlurper().parse(applyReport)
-        if (applied.aliases_applied != 13_204 || applied.group_count != 111) {
+        if (applied.aliases_applied != project.nativeTextureAliasCount
+                || applied.group_count != project.nativeTextureBlobCount) {
             throw new GradleException(
-                    "Native texture alias plan drifted: expected 13,204 aliases/"
-                            + "111 blobs, found ${applied.aliases_applied}/"
+                    "Native texture alias plan drifted: expected ${project.nativeTextureAliasCount} aliases/"
+                            + "${project.nativeTextureBlobCount} blobs, found ${applied.aliases_applied}/"
                             + "${applied.group_count}"
             )
         }

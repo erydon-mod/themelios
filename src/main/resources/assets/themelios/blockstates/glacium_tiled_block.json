@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "themelios:block/tiled/glacium/themelios/block/block/glacium_block"
+    }
+  }
+}

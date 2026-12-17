@@ -1,0 +1,7 @@
+{
+  "parent": "erydon:block/cylinder/cylinder_small",
+  "textures": {
+    "texture": "minecraft:optifine/ctm/porphyros_aged/0",
+    "particle": "minecraft:optifine/ctm/porphyros_aged/0"
+  }
+}

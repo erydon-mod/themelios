@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "themelios:block/tiled/latmion/themelios/block/block/latmion_block"
+    }
+  }
+}

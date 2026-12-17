@@ -16,6 +16,10 @@ needed to load older block and item names.
 Sodium and Iris are optional. Sodium 0.6 supports connected textures directly
 and does not need Indium.
 
+Version 1.7.0 brings the 648 Tiled blocks from Themelios for Minecraft 1.20.1
+to this target. Search for `tile` or `grout` to find the 12 shapes in 27 stones,
+each in standard and aged finishes. Older 1.21.1 versions lack these blocks.
+
 This repository is source-available under Oliver's restricted licence. It is
 not open-source software; see `LICENSE`. Source build-tool licences and
 attributions are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

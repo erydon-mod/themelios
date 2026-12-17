@@ -113,7 +113,7 @@ final class SynapheiaEngineTest {
                 }
             }
         }
-        assertEquals(288, repeat);
+        assertEquals(342, repeat);
         assertEquals(192, overlay);
     }
 

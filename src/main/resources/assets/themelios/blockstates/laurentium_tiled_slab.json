@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/laurentium/erydon/block/slab/laurentium_slab"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/laurentium/erydon/block/slab/laurentium_slab_top"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/laurentium/erydon/block/block/laurentium_block"
+    }
+  }
+}

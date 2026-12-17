@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/portorium_aged/erydon/block/slab/portorium_slab_aged"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/portorium_aged/erydon/block/slab/portorium_slab_top_aged"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/portorium_aged/erydon/block/block/portorium_block_aged"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/hesperion/erydon/block/slab/hesperion_slab"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/hesperion/erydon/block/slab/hesperion_slab_top"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/hesperion/erydon/block/block/hesperion_block"
+    }
+  }
+}

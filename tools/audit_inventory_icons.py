@@ -41,6 +41,10 @@ def icon_textures() -> tuple[int, list[str]]:
         if model.stem == "emblem":
             continue
         textures = model_textures("themelios:item/" + model.stem)
+        tiled_stock = None
+        if "_tiled_" in model.stem:
+            material = model.stem.split("_tiled_", 1)[0]
+            tiled_stock = f"minecraft:optifine/ctm/{material}/0"
         found = set()
         for texture in textures.values():
             visited = set()
@@ -49,8 +53,10 @@ def icon_textures() -> tuple[int, list[str]]:
                     raise ValueError(f"Cyclic inventory texture in {model.stem}")
                 visited.add(texture)
                 texture = textures[texture[1:]]
-            if texture.startswith("erydon:block/"):
+            if texture.startswith("erydon:block/") or texture == tiled_stock:
                 found.add(texture)
+        if tiled_stock and found != {tiled_stock}:
+            raise ValueError(f"Tiled inventory must use stock phase zero: {model.stem}")
         if not found:
             raise ValueError(f"No representative stone texture for {model.stem}")
         used.update(found)
@@ -71,6 +77,10 @@ def audit(resources: Path, write: bool = False) -> dict[str, object]:
     composed = 0
     plain = 0
     for texture in textures:
+        if texture.startswith("minecraft:"):
+            pixels(resources / "assets/minecraft/textures" / (texture.removeprefix("minecraft:") + ".png"))
+            plain += 1
+            continue
         name = texture.removeprefix("erydon:block/")
         icon = resources / "assets/erydon/textures/block" / (name + ".png")
         icon_pixels = pixels(icon)

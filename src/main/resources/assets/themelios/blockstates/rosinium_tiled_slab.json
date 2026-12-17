@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "themelios:block/tiled/rosinium/erydon/block/slab/rosinium_slab"
+    },
+    "type=top": {
+      "model": "themelios:block/tiled/rosinium/erydon/block/slab/rosinium_slab_top"
+    },
+    "type=double": {
+      "model": "themelios:block/tiled/rosinium/erydon/block/block/rosinium_block"
+    }
+  }
+}
