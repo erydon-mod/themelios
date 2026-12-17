@@ -10,8 +10,9 @@ Version 1.7.0 uses native 16x textures. The unified ERYDON Collection 32x and
 Connected textures are rendered by the built-in Synapheia engine; Continuity
 is neither required nor bundled.
 
-Install with Fabric Loader 0.19.3 or newer and Fabric API for Minecraft
-1.21.1, using Java 21.
+For Minecraft 1.21.1, use Java 21, Fabric Loader 0.19.3 or newer and Fabric API
+0.116.2+1.21.1 or newer. Earlier Fabric API versions lack the registry aliases
+needed to load older block and item names.
 Sodium and Iris are optional. Sodium 0.6 supports connected textures directly
 and does not need Indium.
 
