@@ -2,6 +2,7 @@ package com.oliver.erydonthemelios.client.config;
 
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.tooltip.Tooltip;
 import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
@@ -40,7 +41,7 @@ abstract class ThemeliosSettingsPage extends Screen {
 
     protected void buildFooter() {
         footerButton(panel.contentLeft(), panel.contentWidth(), Text.translatable("gui.back"), button -> close(),
-                ThemeliosConfigUi.Button.Style.QUIET);
+                ThemeliosConfigUi.Button.Style.QUIET).setTooltip(backTooltip());
     }
 
     protected final void paragraph(Text text) { paragraph(text, ThemeliosConfigUi.MUTED_TEXT_COLOR); }
@@ -57,11 +58,15 @@ abstract class ThemeliosSettingsPage extends Screen {
         return button;
     }
 
-    protected final void buttonPair(Text first, net.minecraft.client.gui.widget.ButtonWidget.PressAction firstAction,
-                                    Text second, net.minecraft.client.gui.widget.ButtonWidget.PressAction secondAction) {
+    protected final Tooltip backTooltip() {
+        return Tooltip.of(Text.translatable("tooltip.themelios.back", parent.getTitle()));
+    }
+
+    protected final void buttonPair(Text first, Text firstHelp, net.minecraft.client.gui.widget.ButtonWidget.PressAction firstAction,
+                                    Text second, Text secondHelp, net.minecraft.client.gui.widget.ButtonWidget.PressAction secondAction) {
         int half = (panel.contentWidth() - 8) / 2;
-        contentButton(panel.contentLeft(), half, first, firstAction);
-        contentButton(panel.contentLeft() + half + 8, half, second, secondAction);
+        contentButton(panel.contentLeft(), half, first, firstAction).setTooltip(Tooltip.of(firstHelp));
+        contentButton(panel.contentLeft() + half + 8, half, second, secondAction).setTooltip(Tooltip.of(secondHelp));
         cursor += ThemeliosConfigLayout.BUTTON_HEIGHT + ThemeliosConfigLayout.ROW_GAP;
     }
 

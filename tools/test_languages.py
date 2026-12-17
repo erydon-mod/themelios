@@ -1,5 +1,6 @@
 """Release guards for canonical names, preserved translations and live search keys."""
 import copy
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -16,10 +17,23 @@ class LanguageCoverageTest(unittest.TestCase):
     def test_all_registered_names_and_live_search_groups_have_five_languages(self):
         report = languages.synchronise(check=True)
         self.assertEqual(3588, report["registered_blocks"])
-        self.assertEqual(3802, report["language_keys"])
+        self.assertEqual(3822, report["language_keys"])
         self.assertEqual(["en_us", "de_de", "es_es", "fr_fr", "ja_jp"], report["languages"])
         self.assertEqual(24, report["search_groups"])
         self.assertEqual(132, report["exported_item_tags"])
+
+    def test_placement_help_covers_every_shape_in_each_language(self):
+        source = languages.ROOT / "src/main/java/com/oliver/erydonthemelios/item/ThemeliosBlockItem.java"
+        code = source.read_text(encoding="utf-8")
+        forms = set(re.findall(r'path\.endsWith\("_([a-z_]+)"\)', code))
+        self.assertEqual(set(languages.FORMS), forms)
+        hints = set(re.findall(r'hint\(tooltip, "([a-z_]+)"\)', code))
+        self.assertEqual(15, len(hints))
+        for locale in languages.LANGUAGES:
+            document = languages.read(languages.ROOT / f"src/main/resources/assets/themelios/lang/{locale}.json")
+            self.assertTrue(document["tooltip.themelios.emblem"].strip())
+            for key in hints:
+                self.assertTrue(document["tooltip.themelios." + key].strip())
 
     def test_generation_preserves_existing_names_and_never_copies_ui_fallbacks(self):
         english = {"block.themelios.aganite_block": "Aganite Block",

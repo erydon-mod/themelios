@@ -36,18 +36,20 @@ public final class ThemeliosConfigScreen extends ThemeliosSettingsPage {
             notice = !notice;
             button.setMessage(noticeLabel());
         }).setTooltip(Tooltip.of(Text.translatable("screen.erydon_family.config.notice_help")));
-        buttonPair(Text.translatable("screen.erydon_family.pack.button"),
+        buttonPair(Text.translatable("screen.erydon_family.pack.button"), Text.translatable("screen.erydon_family.pack.help"),
                 button -> { if (client != null) client.setScreen(new CollectionPackStatusScreen(this)); },
-                Text.translatable("screen.erydon_family.help.title"),
+                Text.translatable("screen.erydon_family.help.title"), Text.translatable("tooltip.themelios.help"),
                 button -> { if (client != null) client.setScreen(new FamilyHelpScreen(this)); });
     }
 
     @Override protected void buildFooter() {
         int half = (panel.contentWidth() - 8) / 2;
         footerButton(panel.contentLeft(), half, Text.translatable("screen.erydon_family.config.save"),
-                button -> save(), ThemeliosConfigUi.Button.Style.PRIMARY);
+                button -> save(), ThemeliosConfigUi.Button.Style.PRIMARY)
+                .setTooltip(Tooltip.of(Text.translatable("tooltip.themelios.save")));
         footerButton(panel.contentLeft() + half + 8, half, ScreenTexts.CANCEL,
-                button -> close(), ThemeliosConfigUi.Button.Style.QUIET);
+                button -> close(), ThemeliosConfigUi.Button.Style.QUIET)
+                .setTooltip(Tooltip.of(Text.translatable("tooltip.themelios.cancel")));
     }
 
     private Text assetInfo() {
