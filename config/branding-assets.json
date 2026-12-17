@@ -17,8 +17,8 @@
     {
       "path": "src/main/resources/assets/themelios/icon.png",
       "role": "static_icon",
-      "sha256": "0ea749799eb673bc694f50b24cb2dcfd882c9d7d4176a0e29b10406e10685253",
-      "bytes": 223545,
+      "sha256": "b3c8e548e6f1c57e2912d753c97874e7008e4e01d0ef51b8ec344868737b470b",
+      "bytes": 138862,
       "size": [
         512,
         512
@@ -37,6 +37,21 @@
       "frame_size": [
         64,
         64
+      ]
+    },
+    {
+      "path": "src/main/resources/assets/themelios/textures/gui/themelios-logo-gui.png",
+      "role": "gui_logo",
+      "sha256": "e11c14737079623ea518f66ed54b9ed9584659b942c219a935378faf4e22d0cf",
+      "bytes": 4101422,
+      "size": [
+        2048,
+        1602
+      ],
+      "frames": 142,
+      "frame_size": [
+        256,
+        89
       ]
     }
   ],
@@ -62,6 +77,34 @@
     {
       "path": "src/main/java/com/oliver/erydonthemelios/ModItemGroups.java",
       "pattern": "ModItems\\.EMBLEM"
+    },
+    {
+      "path": "src/main/java/com/oliver/erydonthemelios/client/config/PortoriumLogo.java",
+      "pattern": "textures/gui/themelios-logo-gui\\.png"
+    },
+    {
+      "path": "src/main/java/com/oliver/erydonthemelios/client/config/PortoriumLogo.java",
+      "pattern": "FRAME_WIDTH\\s*=\\s*256\\b"
+    },
+    {
+      "path": "src/main/java/com/oliver/erydonthemelios/client/config/PortoriumLogo.java",
+      "pattern": "FRAME_HEIGHT\\s*=\\s*89\\b"
+    },
+    {
+      "path": "src/main/java/com/oliver/erydonthemelios/client/config/PortoriumLogo.java",
+      "pattern": "COLUMNS\\s*=\\s*8\\b"
+    },
+    {
+      "path": "src/main/java/com/oliver/erydonthemelios/client/config/PortoriumLogo.java",
+      "pattern": "FRAME_COUNT\\s*=\\s*142\\b"
+    },
+    {
+      "path": "src/main/java/com/oliver/erydonthemelios/client/config/PortoriumLogo.java",
+      "pattern": "/\\s*50L\\b"
+    },
+    {
+      "path": "src/main/java/com/oliver/erydonthemelios/client/config/ThemeliosConfigUi.java",
+      "pattern": "PortoriumLogo\\.draw\\("
     }
   ],
   "forbidden": [
