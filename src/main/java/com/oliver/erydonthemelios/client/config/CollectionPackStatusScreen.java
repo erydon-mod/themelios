@@ -3,6 +3,7 @@ package com.oliver.erydonthemelios.client.config;
 import com.oliver.erydonthemelios.client.texturealias.CollectionPackProfile;
 import com.oliver.erydonthemelios.client.texturealias.CollectionResourcePackCompatibility;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.tooltip.Tooltip;
 import net.minecraft.text.Text;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,12 +49,14 @@ public final class CollectionPackStatusScreen extends ThemeliosSettingsPage {
         var previous = footerButton(panel.contentLeft(), slot, Text.translatable("screen.erydon_family.pack.previous"),
                 button -> { page--; rebuildPage(); }, ThemeliosConfigUi.Button.Style.QUIET);
         previous.active = page > 0;
+        if (previous.active) previous.setTooltip(Tooltip.of(entries.get(page - 1).name()));
         footerButton(panel.contentLeft() + slot + 8, slot, Text.translatable("gui.back"),
-                button -> close(), ThemeliosConfigUi.Button.Style.QUIET);
+                button -> close(), ThemeliosConfigUi.Button.Style.QUIET).setTooltip(backTooltip());
         var next = footerButton(panel.contentLeft() + (slot + 8) * 2, slot,
                 Text.translatable("screen.erydon_family.pack.next"),
                 button -> { page++; rebuildPage(); }, ThemeliosConfigUi.Button.Style.QUIET);
         next.active = page + 1 < entries.size();
+        if (next.active) next.setTooltip(Tooltip.of(entries.get(page + 1).name()));
     }
 
     private Text known(Object value) { return value == null ? unknown() : Text.literal(value.toString()); }
